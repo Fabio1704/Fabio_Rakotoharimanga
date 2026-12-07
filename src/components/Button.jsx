@@ -3,10 +3,10 @@ import { motion } from 'framer-motion'
 
 // Reusable button component with framer-motion
 export default function Button({children, onClick, className = '', variant = 'primary', ...props}){
-  const base = 'px-4 py-2 rounded-md text-white '
+  const base = 'px-4 py-2 rounded-md font-medium transition-colors '
   const variants = {
-    primary: 'bg-[var(--color-primary)] hover:bg-[var(--color-accent)]',
-    ghost: 'bg-transparent border border-white/10 text-muted'
+    primary: 'bg-[var(--color-primary)] text-[var(--bg)] hover:opacity-80',
+    ghost: 'bg-transparent border border-[var(--divider)] text-[var(--text)] hover:bg-[var(--divider)]'
   }
   return (
     <motion.button

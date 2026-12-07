@@ -1,36 +1,42 @@
-import React, { useEffect, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
-import Hero from '../components/Hero'
-import Skills from '../components/Skills'
-import Projects from '../components/Projects'
-import Contact from '../components/Contact'
-import ScrollToTop from '../components/ScrollToTop'
+import React, { useEffect } from 'react';
+import RetroHero from '../components/RetroHero';
+import RetroAbout from '../components/RetroAbout';
+import RetroProjects from '../components/RetroProjects';
+import RetroPlayground from '../components/RetroPlayground';
+import RetroContact from '../components/RetroContact';
+import { smoothScrollToElement } from '../utils/smoothScroll';
 
-export default function Home(){
-  const location = useLocation()
-  const hasScrolled = useRef(false)
+export default function Home({ onSectionChange }) {
+  const scrollToContact = () => {
+    smoothScrollToElement('contact');
+  };
 
   useEffect(() => {
-    // Only scroll to contact if navigated from About page (via location.state)
-    // not on page refresh
-    if (location.state?.scrollToContact && !hasScrolled.current) {
-      hasScrolled.current = true
-      setTimeout(() => {
-        const contactEl = document.getElementById('contact')
-        if (contactEl) {
-          contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const sections = ['home', 'about', 'projects', 'playground', 'contact'];
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 200;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          if (onSectionChange) {
+            onSectionChange(sections[i]);
+          }
+          break;
         }
-      }, 100)
-    }
-  }, [location.state?.scrollToContact])
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [onSectionChange]);
 
   return (
-    <div>
-      <Hero />
-      <Skills />
-      <Projects />
-      <Contact />
-      <ScrollToTop />
+    <div className="relative z-10 pb-12 sm:pb-16 w-full overflow-x-hidden">
+      <RetroHero onContactClick={scrollToContact} />
+      <RetroAbout />
+      <RetroProjects />
+      <RetroPlayground />
+      <RetroContact />
     </div>
-  )
+  );
 }

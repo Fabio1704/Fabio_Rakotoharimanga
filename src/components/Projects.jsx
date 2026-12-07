@@ -1,9 +1,9 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import projectsData from '../utils/projects.json'
 import Card from './Card'
 import { motion } from 'framer-motion'
 
-const FILTERS = ['All','Web','Mobile','Django','Design']
+const FILTERS = ['All', 'Web', 'Mobile', 'Django', 'Design']
 
 const list = {
   hidden: { opacity: 0 },
@@ -14,7 +14,7 @@ const item = {
   show: { opacity: 1, y: 0 }
 }
 
-export default function Projects(){
+export default function Projects() {
   const [filter, setFilter] = useState('All')
   const filtered = projectsData.filter(p => filter === 'All' ? true : p.tags.includes(filter))
 
@@ -24,7 +24,7 @@ export default function Projects(){
         <h3 className="text-2xl font-semibold mb-4 accent">Projets</h3>
         <div className="flex gap-2 mb-6 flex-wrap">
           {FILTERS.map(f => (
-            <button key={f} onClick={()=>setFilter(f)} className={`px-3 py-1 rounded ${filter===f? 'bg-[var(--color-primary)] text-white':'bg-white/5 text-muted'}`}>{f}</button>
+            <button key={f} onClick={() => setFilter(f)} className={`px-3 py-1 rounded font-medium transition-colors ${filter === f ? 'bg-[var(--color-primary)] text-[var(--bg)]' : 'bg-[var(--divider)] text-[var(--text)] hover:opacity-80'}`}>{f}</button>
           ))}
         </div>
         <motion.div variants={list} initial="hidden" animate="show" className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
@@ -45,7 +45,7 @@ export default function Projects(){
                         <p className="text-sm opacity-90 max-h-16 overflow-hidden mb-3">{p.description}</p>
                         <div className="flex items-center justify-between">
                           <div className="flex gap-2 flex-wrap">
-                            {p.tags.map(t=> <span key={t} className="text-xs px-2 py-1 bg-white/20 rounded">{t}</span>)}
+                            {p.tags.map(t => <span key={t} className="text-xs px-2 py-1 bg-white/20 rounded">{t}</span>)}
                           </div>
                           <a className="accent px-3 py-1 border border-white/30 rounded text-sm hover:bg-white/10" href={p.link}>Voir</a>
                         </div>
@@ -68,9 +68,9 @@ export default function Projects(){
 
                     <div className="mt-3 flex items-center">
                       <div className="flex gap-2">
-                        {p.tags.map(t=> <span key={t} className="text-xs px-2 py-1 bg-white/5 rounded">{t}</span>)}
+                        {p.tags.map(t => <span key={t} className="text-xs px-2 py-1 bg-white/5 rounded">{t}</span>)}
                       </div>
-                      <a className="ml-auto accent px-3 py-1 border rounded text-sm" href={p.link}>Voir</a>
+                      <a className="ml-auto accent px-3 py-1 border border-[var(--divider)] rounded text-sm text-[var(--text)] hover:bg-[var(--divider)] transition-colors" href={p.link}>Voir</a>
                     </div>
                   </>
                 )}

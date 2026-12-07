@@ -6,7 +6,7 @@ import { SiDjango, SiFigma, SiAdobephotoshop, SiAdobeillustrator, SiCss3, SiPhp,
 import Button from '../components/Button'
 import Count from '../components/Count'
 import { useNavigate } from 'react-router-dom'
-import profile from '../assets/profile.jpg'
+import profile from '../assets/profile.png'
 
 export default function About(){
   const navigate = useNavigate()
@@ -38,12 +38,12 @@ export default function About(){
           {/* Photo + CTA */}
           <motion.div variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 6 } }}>
             <div className="bg-card p-4 rounded-md flex flex-col items-center text-center">
-            <img src={profile} alt="Fabio Rakotoharimanga" className="w-48 h-48 rounded-full object-cover mb-4" />
+            <img src={profile} alt="Fabio Rakotoharimanga" className="w-48 h-48 rounded-full object-cover object-top mb-4" />
             <h3 className="font-semibold text-lg">Fabio Rakotoharimanga</h3>
             <p className="text-sm text-muted mb-4">Développeur Web · UI/UX · Django & React</p>
             <div className="flex flex-col gap-2 w-full">
               <Button onClick={()=>{ const a = document.createElement('a'); a.href='/assets/CV.pdf'; a.download='CV.pdf'; a.click(); }}>Télécharger CV</Button>
-              <button onClick={handleContactClick} className="text-center px-4 py-2 rounded-md border border-white/10 text-sm hover:bg-white/5 transition-colors">Me contacter</button>
+              <Button variant="ghost" onClick={handleContactClick}>Me contacter</Button>
             </div>
 
           </div>
