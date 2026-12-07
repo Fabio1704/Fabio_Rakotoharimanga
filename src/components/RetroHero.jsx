@@ -44,7 +44,7 @@ export default function RetroHero({ onContactClick }) {
 
       {/* Main Pixel Name Box & Stickers with non-overlapping mobile responsive positioning */}
       <div className="relative my-6 sm:my-8 select-none max-w-full flex flex-col items-center">
-        <div className="relative inline-block min-w-[260px] sm:min-w-0">
+        <div className="relative inline-block min-w-[235px] sm:min-w-0">
         
           {/* Floating Tag: Top-Left (Mint) */}
           <motion.div 
