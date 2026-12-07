@@ -423,23 +423,23 @@ export default function RetroAbout() {
               )}
             </AnimatePresence>
 
-            {/* Badges with real skill icons & spring hover */}
-            <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-[#1f293d] flex flex-wrap gap-2 sm:gap-2.5">
-              <motion.span whileHover={{ scale: 1.08, y: -2 }} className="wavy-badge bg-[#fef08a] text-[#713f12] text-[10px] sm:text-xs shadow-sticker cursor-pointer">
-                <FaReact className="text-sm shrink-0" />
-                <span>Front-End React / Vue</span>
+            {/* Badges 2 par 2 avec icônes réelles */}
+            <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-[#1f293d] grid grid-cols-2 gap-2 sm:gap-2.5">
+              <motion.span whileHover={{ scale: 1.04, y: -2 }} className="wavy-badge !px-2.5 sm:!px-4 !py-1.5 !gap-1.5 sm:!gap-2 justify-center text-center bg-[#fef08a] text-[#713f12] text-[9.5px] sm:text-xs shadow-sticker cursor-pointer">
+                <FaReact className="text-xs sm:text-sm shrink-0" />
+                <span className="leading-tight">Front-End React / Vue</span>
               </motion.span>
-              <motion.span whileHover={{ scale: 1.08, y: -2 }} className="wavy-badge bg-[#a7f3d0] text-[#064e3b] text-[10px] sm:text-xs shadow-sticker cursor-pointer">
-                <SiDjango className="text-sm shrink-0" />
-                <span>Back-End Django / DRF</span>
+              <motion.span whileHover={{ scale: 1.04, y: -2 }} className="wavy-badge !px-2.5 sm:!px-4 !py-1.5 !gap-1.5 sm:!gap-2 justify-center text-center bg-[#a7f3d0] text-[#064e3b] text-[9.5px] sm:text-xs shadow-sticker cursor-pointer">
+                <SiDjango className="text-xs sm:text-sm shrink-0" />
+                <span className="leading-tight">Back-End Django / DRF</span>
               </motion.span>
-              <motion.span whileHover={{ scale: 1.08, y: -2 }} className="wavy-badge bg-[#fbcfe8] text-[#831843] text-[10px] sm:text-xs shadow-sticker cursor-pointer">
-                <SiFlutter className="text-sm shrink-0" />
-                <span>Mobile Flutter & Expo</span>
+              <motion.span whileHover={{ scale: 1.04, y: -2 }} className="wavy-badge !px-2.5 sm:!px-4 !py-1.5 !gap-1.5 sm:!gap-2 justify-center text-center bg-[#fbcfe8] text-[#831843] text-[9.5px] sm:text-xs shadow-sticker cursor-pointer">
+                <SiFlutter className="text-xs sm:text-sm shrink-0" />
+                <span className="leading-tight">Mobile Flutter & Expo</span>
               </motion.span>
-              <motion.span whileHover={{ scale: 1.08, y: -2 }} className="wavy-badge bg-[#bae6fd] text-[#075985] text-[10px] sm:text-xs shadow-sticker cursor-pointer">
-                <SiDocker className="text-sm shrink-0" />
-                <span>Docker & PostgreSQL</span>
+              <motion.span whileHover={{ scale: 1.04, y: -2 }} className="wavy-badge !px-2.5 sm:!px-4 !py-1.5 !gap-1.5 sm:!gap-2 justify-center text-center bg-[#bae6fd] text-[#075985] text-[9.5px] sm:text-xs shadow-sticker cursor-pointer">
+                <SiDocker className="text-xs sm:text-sm shrink-0" />
+                <span className="leading-tight">Docker & PostgreSQL</span>
               </motion.span>
             </div>
 
