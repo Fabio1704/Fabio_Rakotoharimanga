@@ -8,6 +8,7 @@ export default function RetroContact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState({ text: '', type: '' });
+  const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
   const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xkgdbyzn';
 
   const handleSubmit = async (e) => {
@@ -25,28 +26,56 @@ export default function RetroContact() {
     setStatusMessage({ text: '', type: '' });
 
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          _replyto: form.email,
-          message: form.message,
-          _subject: `Nouveau message de ${form.name} depuis votre portfolio`
-        })
-      });
+      let res;
+      let data;
 
-      const data = await res.json().catch(() => null);
-
-      if (res.ok) {
-        setStatusMessage({ text: 'Votre message a bien été envoyé ! Je vous répondrai très rapidement.', type: 'success' });
-        setForm({ name: '', email: '', message: '' });
+      if (WEB3FORMS_KEY) {
+        res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            name: form.name.trim(),
+            email: form.email.trim(),
+            replyto: form.email.trim(),
+            subject: `Nouveau message de ${form.name.trim()} depuis votre portfolio`,
+            message: form.message.trim()
+          })
+        });
+        data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          setStatusMessage({ text: 'Votre message a bien été envoyé ! Je vous répondrai très rapidement.', type: 'success' });
+          setForm({ name: '', email: '', message: '' });
+        } else {
+          throw new Error(data?.message || "Erreur lors de l'envoi");
+        }
       } else {
-        throw new Error(data?.error || "Erreur lors de l'envoi");
+        res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: form.name.trim(),
+            email: form.email.trim(),
+            _replyto: form.email.trim(),
+            message: form.message.trim(),
+            _subject: `Nouveau message de ${form.name.trim()} depuis votre portfolio`
+          })
+        });
+
+        data = await res.json().catch(() => null);
+
+        if (res.ok) {
+          setStatusMessage({ text: 'Votre message a bien été envoyé ! Je vous répondrai très rapidement.', type: 'success' });
+          setForm({ name: '', email: '', message: '' });
+        } else {
+          throw new Error(data?.error || "Erreur lors de l'envoi");
+        }
       }
     } catch (err) {
       console.error(err);
