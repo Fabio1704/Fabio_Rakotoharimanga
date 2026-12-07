@@ -31,7 +31,7 @@ export default function Home({ onSectionChange }) {
   }, [onSectionChange]);
 
   return (
-    <div className="relative z-10 pb-24 sm:pb-28 w-full overflow-x-hidden">
+    <div className="relative z-10 pb-24 sm:pb-16 w-full overflow-x-hidden">
       <RetroHero onContactClick={scrollToContact} />
       <RetroAbout />
       <RetroProjects />
