@@ -289,7 +289,7 @@ export default function RetroProjects() {
               </motion.button>
 
               {/* Case study header */}
-              <div className="space-y-3 sm:space-y-4 pr-6 sm:pr-0">
+              <div className="space-y-3 sm:space-y-4 pr-8 sm:pr-0">
                 <span className="font-code text-[11px] sm:text-xs text-[#38bdf8] font-bold">
                   {selectedCaseStudy.caseStudy.date}
                 </span>

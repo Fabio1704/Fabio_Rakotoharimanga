@@ -93,7 +93,7 @@ export default function RetroAbout() {
           <motion.div 
             whileHover={{ scale: 1.07, rotate: 0, y: -8 }}
             transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-            className="polaroid-frame relative w-48 sm:w-56 md:w-64 max-w-full -rotate-3 text-center cursor-pointer shadow-polaroid"
+            className="polaroid-frame relative w-60 sm:w-64 md:w-72 lg:w-full max-w-[260px] -rotate-2 sm:-rotate-3 text-center cursor-pointer shadow-polaroid"
           >
             {/* Frosted Tape Top-Left & Bottom-Right */}
             <div className="scotch-tape scotch-tape-blue -top-3 -left-3 sm:-left-4 -rotate-45" />
@@ -136,15 +136,15 @@ export default function RetroAbout() {
           className="lg:col-span-6 flex flex-col order-1 lg:order-2 w-full max-w-full"
         >
           
-          {/* Tabs row with fluid hover & mobile responsive wrapping */}
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3">
+          {/* Tabs row with clean 2x2 mobile grid & inline desktop pills */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-3">
             {tabs.map((tab) => (
               <motion.button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                whileHover={{ scale: 1.06, y: -2 }}
+                whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wider transition-all duration-200 border flex items-center gap-1.5 cursor-pointer ${
+                className={`justify-center sm:justify-start px-2.5 sm:px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wider transition-all duration-200 border flex items-center gap-1.5 cursor-pointer ${
                   activeTab === tab.id
                     ? `${tab.color} border-current shadow-sticker`
                     : 'bg-[#111726] text-[#94a3b8] border-[#1f293d] hover:bg-[#161f33]'
@@ -250,7 +250,7 @@ export default function RetroAbout() {
                             className="p-2 sm:p-2.5 rounded-lg bg-[#0b0f19]/80 border border-[#1f293d] flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
                           >
                             <span className="text-base sm:text-lg shrink-0">{skill.icon}</span>
-                            <span className="text-[11px] sm:text-xs font-bold text-white truncate">{skill.name}</span>
+                            <span className="text-[11px] sm:text-xs font-bold text-white leading-tight break-words min-w-0">{skill.name}</span>
                           </motion.div>
                         ))}
                       </div>
@@ -457,7 +457,7 @@ export default function RetroAbout() {
           <motion.div 
             whileHover={{ scale: 1.07, rotate: 0, y: -8 }}
             transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-            className="polaroid-frame relative w-48 sm:w-56 md:w-64 rotate-4 text-center cursor-pointer shadow-polaroid max-w-full"
+            className="polaroid-frame relative w-60 sm:w-64 md:w-72 lg:w-full max-w-[260px] rotate-2 sm:rotate-4 text-center cursor-pointer shadow-polaroid"
           >
             {/* Frosted Tape Top */}
             <div className="scotch-tape scotch-tape-yellow -top-3 left-1/2 -translate-x-1/2 rotate-3" />
@@ -490,7 +490,7 @@ export default function RetroAbout() {
           {/* Interests Card with hover micro-animations */}
           <motion.div 
             whileHover={{ y: -3 }}
-            className="w-48 sm:w-56 md:w-64 bg-[#111726] border border-[#1f293d] rounded-xl p-3 sm:p-4 text-left shadow-lg max-w-full"
+            className="w-60 sm:w-64 md:w-72 lg:w-full max-w-[260px] bg-[#111726] border border-[#1f293d] rounded-xl p-3 sm:p-4 text-left shadow-lg"
           >
             <span className="text-[11px] sm:text-xs font-bold text-[#94a3b8] font-code block mb-2 sm:mb-3">
               // Centres d'intérêt

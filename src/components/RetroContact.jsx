@@ -162,7 +162,7 @@ export default function RetroContact() {
             Un projet, un problème complexe ou simplement envie d'échanger ? Envoyez-moi un message, je réponds à chacun avec attention.
           </p>
 
-          <div className="space-y-2 text-[11px] sm:text-xs font-code w-full max-w-sm">
+          <div className="space-y-2 text-[11px] sm:text-xs font-code w-full max-w-sm mx-auto lg:mx-0 text-left">
             <motion.div whileHover={{ x: 4 }} className="flex items-center gap-2 bg-[#111726] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg border border-[#1f293d] text-[#38bdf8] shadow-sm break-all sm:break-normal">
               <FiMail className="text-sm shrink-0" />
               <span>tahiantsoaFabio17@gmail.com</span>

@@ -44,8 +44,8 @@ export default function App() {
       {/* Floating Right Vertical Nav & Scroll-to-Top Button */}
       <FloatingRightNav activeSection={activeSection} onNavigate={handleNavigate} />
 
-      {/* Main content container with left/right offsets so dock never covers content */}
-      <main className="flex-1 relative pr-10 sm:pr-14 lg:pl-14 lg:pr-16 w-full overflow-x-hidden">
+      {/* Main content container: symmetric on mobile, padded for side gutters/dock on sm+ */}
+      <main className="flex-1 relative sm:px-14 lg:pl-14 lg:pr-16 w-full overflow-x-hidden">
         <Routes>
           <Route path="/" element={<Home onSectionChange={setActiveSection} />} />
           <Route path="/about" element={<Home onSectionChange={setActiveSection} />} />

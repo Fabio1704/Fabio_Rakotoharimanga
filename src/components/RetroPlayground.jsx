@@ -61,7 +61,7 @@ export default function RetroPlayground() {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative bg-[#111726]/80 border-2 border-dashed border-[#1e293b] rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-12 min-h-[380px] sm:min-h-[500px] flex flex-col items-center justify-center overflow-hidden shadow-2xl backdrop-blur-sm"
+        className="relative bg-[#111726]/80 border-2 border-dashed border-[#1e293b] rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 min-h-[340px] sm:min-h-[480px] flex flex-col items-center justify-center overflow-hidden shadow-2xl backdrop-blur-sm"
       >
         
         {/* Decorative corner tapes */}
@@ -73,7 +73,7 @@ export default function RetroPlayground() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center w-full max-w-4xl relative z-10">
           
           {/* Left mini polaroids & notes */}
-          <div className="md:col-span-4 flex flex-col items-center sm:items-start gap-4 sm:gap-6">
+          <div className="md:col-span-4 flex flex-col items-center md:items-start gap-4 sm:gap-6">
             <motion.div 
               whileHover={{ scale: 1.07, rotate: -3, y: -6 }}
               transition={{ type: 'spring', stiffness: 350, damping: 22 }}
@@ -141,7 +141,7 @@ export default function RetroPlayground() {
           </div>
 
           {/* Right Column: Interactive Scattered Stickers with spring hover */}
-          <div className="md:col-span-4 flex flex-wrap justify-center sm:justify-end gap-2 sm:gap-3">
+          <div className="md:col-span-4 flex flex-wrap justify-center md:justify-end gap-2 sm:gap-3">
             {stickers.map((s) => (
               <motion.button
                 key={s.id}
