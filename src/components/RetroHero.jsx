@@ -213,7 +213,7 @@ export default function RetroHero({ onContactClick }) {
         </motion.button>
 
         <motion.a
-          href="/assets/CV.pdf?v=2"
+          href="/assets/CV_Fabio_Rakotoharimanga.pdf?v=3"
           download="CV_Fabio_Rakotoharimanga.pdf"
           whileHover={{ 
             scale: 1.06, 

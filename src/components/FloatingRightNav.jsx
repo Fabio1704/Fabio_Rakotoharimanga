@@ -43,16 +43,16 @@ export default function FloatingRightNav({ activeSection, onNavigate }) {
   };
 
   return (
-    <div className="fixed bottom-3 inset-x-0 sm:bottom-auto sm:inset-x-auto sm:right-4 md:right-5 sm:inset-y-0 z-40 flex justify-center sm:items-center px-3 sm:px-0 pointer-events-none">
+    <div className="fixed bottom-3 sm:bottom-5 inset-x-0 z-40 flex justify-center px-3 pointer-events-none">
       <motion.aside
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0, y: 24, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         aria-label="Navigation rapide"
-        className="pointer-events-auto relative overflow-visible flex flex-row sm:flex-col items-center gap-1 sm:gap-1.5 bg-[#0b0f19]/65 backdrop-blur-xl border border-[#38bdf8]/25 rounded-full px-2.5 py-1.5 sm:p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
+        className="pointer-events-auto relative overflow-visible flex flex-row items-center gap-1 sm:gap-2 bg-[#0b0f19]/65 backdrop-blur-xl border border-[#38bdf8]/25 rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
       >
-        {/* Reading progress indicator (top border strip on mobile, top bar inside vertical dock on sm+) */}
-        <div className="absolute -top-px left-5 right-5 h-[2px] sm:static sm:w-6 sm:h-1 sm:my-0.5 bg-[#1e293b]/70 rounded-full overflow-hidden pointer-events-none">
+        {/* Subtle reading progress indicator along top edge */}
+        <div className="absolute -top-px left-5 right-5 h-[2px] bg-[#1e293b]/70 rounded-full overflow-hidden pointer-events-none">
           <motion.div
             className="h-full bg-[#38bdf8]"
             animate={{ width: `${scrollProgress}%` }}
@@ -70,15 +70,15 @@ export default function FloatingRightNav({ activeSection, onNavigate }) {
               transition={{ delay: 0.22 + idx * 0.04, type: 'spring', stiffness: 320, damping: 22 }}
               className="relative group flex items-center justify-center"
             >
-              {/* Hover Tooltip Label on the left for vertical dock (Tablet & Desktop md+) */}
-              <span className="pointer-events-none hidden md:flex items-center gap-1.5 absolute right-full mr-3 px-2.5 py-1 rounded-md bg-[#0b0f19]/90 backdrop-blur-md border border-[#38bdf8]/40 text-[#f8fafc] font-code text-[11px] font-semibold tracking-wider whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
+              {/* Hover Tooltip Label above dock (Desktop & Tablet) */}
+              <span className="pointer-events-none hidden md:flex items-center gap-1.5 absolute bottom-full mb-3 px-2.5 py-1 rounded-md bg-[#0b0f19]/90 backdrop-blur-md border border-[#38bdf8]/40 text-[#f8fafc] font-code text-[11px] font-semibold tracking-wider whitespace-nowrap opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 shadow-lg">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
                 {item.label}
               </span>
 
               <motion.button
                 onClick={() => handleNavClick(item.id)}
-                whileHover={{ scale: 1.12 }}
+                whileHover={{ scale: 1.12, y: -2 }}
                 whileTap={{ scale: 0.88 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                 aria-label={item.label}
@@ -91,7 +91,7 @@ export default function FloatingRightNav({ activeSection, onNavigate }) {
               >
                 {isActive && (
                   <motion.div
-                    layoutId="floatingNavPill"
+                    layoutId="floatingBottomNavPill"
                     className="absolute inset-0 bg-[#fef08a] rounded-full shadow-sticker -z-10"
                     transition={{ type: 'spring', stiffness: 340, damping: 28 }}
                   />
@@ -103,15 +103,15 @@ export default function FloatingRightNav({ activeSection, onNavigate }) {
         })}
 
         {/* Divider + Top Arrow */}
-        <div className="w-px h-5 sm:w-5 sm:h-px bg-white/15 mx-0.5 sm:mx-0 sm:my-0.5" />
+        <div className="w-px h-5 bg-white/15 mx-0.5 sm:mx-1" />
         <div className="relative group flex items-center justify-center">
-          <span className="pointer-events-none hidden md:flex items-center gap-1.5 absolute right-full mr-3 px-2.5 py-1 rounded-md bg-[#0b0f19]/90 backdrop-blur-md border border-[#38bdf8]/40 text-[#38bdf8] font-code text-[11px] font-semibold tracking-wider whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
+          <span className="pointer-events-none hidden md:flex items-center gap-1.5 absolute bottom-full mb-3 px-2.5 py-1 rounded-md bg-[#0b0f19]/90 backdrop-blur-md border border-[#38bdf8]/40 text-[#38bdf8] font-code text-[11px] font-semibold tracking-wider whitespace-nowrap opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 shadow-lg">
             <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
             Haut de page
           </span>
           <motion.button
             onClick={scrollToTop}
-            whileHover={{ scale: 1.12, y: -2 }}
+            whileHover={{ scale: 1.12, y: -3 }}
             whileTap={{ scale: 0.88 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             aria-label="Remonter en haut"

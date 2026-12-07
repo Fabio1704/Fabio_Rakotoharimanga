@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import profile from '../assets/profile.png';
-import { FaReact, FaJs, FaPython, FaGitAlt, FaVuejs, FaHiking } from 'react-icons/fa';
+import { FaReact, FaJs, FaPython, FaGitAlt, FaVuejs } from 'react-icons/fa';
 import { SiDjango, SiTailwindcss, SiDocker, SiPostgresql, SiMongodb, SiMysql, SiSqlite, SiFlutter, SiDart, SiDotnet, SiSupabase, SiGodotengine, SiRedis, SiExpo, SiJsonwebtokens } from 'react-icons/si';
 import { FiUser, FiMapPin, FiBriefcase, FiAward, FiLayers, FiCode, FiDownload, FiCamera, FiPhone, FiTarget } from 'react-icons/fi';
 import { IoGameControllerOutline, IoBasketballOutline } from 'react-icons/io5';
@@ -115,7 +115,7 @@ export default function RetroAbout() {
 
             {/* Bouton Télécharger CV */}
             <motion.a
-              href="/assets/CV.pdf?v=2"
+              href="/assets/CV_Fabio_Rakotoharimanga.pdf?v=3"
               download="CV_Fabio_Rakotoharimanga.pdf"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
@@ -202,7 +202,7 @@ export default function RetroAbout() {
                       <span>// Objectif</span>
                     </div>
                     <p className="font-sans text-xs sm:text-sm md:text-base leading-relaxed text-[#cbd5e1]">
-                      Motivé et sérieux, je suis toujours prêt à apprendre, à relever de nouveaux défis et à améliorer mes compétences. Je souhaite mettre mes connaissances au service de projets concrets et approfondir mon expertise dans le domaine informatique, en privilégiant la performance, le travail d'équipe et la qualité du code.
+                      Transformer des besoins complexes en solutions web simples et utiles est un défi. Objectif : des applications web claires et efficaces. Motivé et sérieux, je suis toujours prêt à apprendre, à relever de nouveaux défis et à améliorer mes compétences pour des projets concrets.
                     </p>
                   </motion.div>
 
@@ -495,19 +495,18 @@ export default function RetroAbout() {
             <span className="text-[11px] sm:text-xs font-bold text-[#94a3b8] font-code block mb-2 sm:mb-3">
               // Centres d'intérêt
             </span>
-            <div className="grid grid-cols-2 gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-medium text-white">
-              <motion.div whileHover={{ scale: 1.05, y: -2 }} className="flex items-center gap-1.5 bg-[#0b0f19] px-2 sm:px-2.5 py-1.5 rounded border border-[#1e293b] cursor-pointer" title="Photographie & montage vidéo">
-                <FiCamera className="text-[#fbbf24] shrink-0" /> <span className="truncate">Photo & Vidéo</span>
+            <div className="grid grid-cols-1 gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-medium text-white">
+              <motion.div whileHover={{ scale: 1.03, x: 2 }} className="flex items-center gap-2 bg-[#0b0f19] px-2.5 py-1.5 rounded border border-[#1e293b] cursor-pointer">
+                <FiCamera className="text-[#fbbf24] shrink-0" /> <span>Photographie & montage vidéo</span>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.05, y: -2 }} className="flex items-center gap-1.5 bg-[#0b0f19] px-2 sm:px-2.5 py-1.5 rounded border border-[#1e293b] cursor-pointer">
-                <IoGameControllerOutline className="text-[#38bdf8] shrink-0" /> <span className="truncate">Jeux vidéo</span>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05, y: -2 }} className="flex items-center gap-1.5 bg-[#0b0f19] px-2 sm:px-2.5 py-1.5 rounded border border-[#1e293b] cursor-pointer">
-                <IoBasketballOutline className="text-[#f97316] shrink-0" /> <span className="truncate">Basketball</span>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05, y: -2 }} className="flex items-center gap-1.5 bg-[#0b0f19] px-2 sm:px-2.5 py-1.5 rounded border border-[#1e293b] cursor-pointer">
-                <FaHiking className="text-[#4ade80] shrink-0" /> <span className="truncate">Randonnée</span>
-              </motion.div>
+              <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                <motion.div whileHover={{ scale: 1.04, y: -2 }} className="flex items-center gap-1.5 bg-[#0b0f19] px-2.5 py-1.5 rounded border border-[#1e293b] cursor-pointer">
+                  <IoGameControllerOutline className="text-[#38bdf8] shrink-0" /> <span className="truncate">Jeux vidéo</span>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.04, y: -2 }} className="flex items-center gap-1.5 bg-[#0b0f19] px-2.5 py-1.5 rounded border border-[#1e293b] cursor-pointer">
+                  <IoBasketballOutline className="text-[#f97316] shrink-0" /> <span className="truncate">Basketball</span>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         </motion.div>
