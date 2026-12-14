@@ -15,58 +15,67 @@ export default function ScrollyHud({
 
   return (
     <>
-      {/* Progressive Loading Curtain */}
+      {/* Hubtown-inspired Geometric Square Loader Curtain */}
       {is3DActive && !isReady && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed inset-0 z-50 bg-[#060911] flex flex-col items-center justify-center gap-4 transition-opacity duration-500"
+          className="fixed inset-0 z-50 bg-[#020a19] flex flex-col items-center justify-center gap-5"
         >
-          <div className="w-12 h-12 rounded-xl border border-[#38bdf8]/40 bg-[#0d1424] flex items-center justify-center animate-pulse">
-            <FiLayers className="text-[#38bdf8] text-xl" />
+          <div className="relative w-16 h-16 border border-[#d5e0ff]/25 flex items-center justify-center">
+            <div className="w-2.5 h-2.5 bg-[#d5e0ff] animate-pulse" />
+            <span className="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-[#d5e0ff]" />
+            <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-[#d5e0ff]" />
           </div>
-          <div className="text-center space-y-1.5">
-            <p className="font-display text-lg font-bold tracking-wide text-white">
+          <div className="text-center space-y-1">
+            <p className="font-display text-sm font-semibold tracking-[0.28em] text-[#d5e0ff] uppercase">
               TAHIANTSOA FABIO
             </p>
-            <p className="font-code text-xs text-slate-400 tracking-widest uppercase">
-              Initialisation de la sculpture 3D...
+            <p className="font-code text-[10px] text-[#d5e0ff]/55 tracking-[0.2em] uppercase">
+              CHARGEMENT SCÈNE 3D // INITIALISATION
             </p>
           </div>
-          <div className="w-44 h-1 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full w-2/3 bg-gradient-to-r from-[#38bdf8] to-[#10b981] animate-pulse rounded-full" />
+          <div className="w-40 h-[1px] bg-[#d5e0ff]/15 overflow-hidden">
+            <div className="h-full w-2/3 bg-[#d5e0ff] animate-pulse" />
           </div>
         </div>
       )}
 
-      {/* Top Scroll Scrubbing Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-white/5 pointer-events-none">
+      {/* Architectural Viewport Reticule Frame (1px #d5e0ff/10 hairlines) */}
+      <div
+        aria-hidden="true"
+        className="hidden sm:block fixed inset-4 z-30 pointer-events-none border border-[#d5e0ff]/10"
+      >
+        <span className="absolute -top-1.5 -left-1.5 text-[#d5e0ff]/35 font-code text-[11px] leading-none">+</span>
+        <span className="absolute -top-1.5 -right-1.5 text-[#d5e0ff]/35 font-code text-[11px] leading-none">+</span>
+        <span className="absolute -bottom-1.5 -left-1.5 text-[#d5e0ff]/35 font-code text-[11px] leading-none">+</span>
+        <span className="absolute -bottom-1.5 -right-1.5 text-[#d5e0ff]/35 font-code text-[11px] leading-none">+</span>
+      </div>
+
+      {/* Top Hairline Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 h-[2px] z-50 bg-[#d5e0ff]/10 pointer-events-none">
         <div
-          className="h-full transition-colors duration-300"
+          className="h-full bg-[#d5e0ff] transition-all duration-150"
           style={{
             width: `${Math.max(2, pct)}%`,
-            backgroundColor: activeChapter.accent,
-            boxShadow: `0 0 12px ${activeChapter.accent}`,
+            boxShadow: '0 0 12px rgba(213, 224, 255, 0.7)',
           }}
         />
       </div>
 
-      {/* Minimal Floating Header */}
-      <header className="fixed top-3 left-0 right-0 z-40 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
+      {/* Minimal Architectural Header */}
+      <header className="fixed top-4 sm:top-6 left-0 right-0 z-40 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
         <button
           type="button"
           onClick={() => onSelectChapter(0)}
-          className="pointer-events-auto flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#060911]/70 backdrop-blur-md border border-white/10 hover:border-white/25 transition-colors cursor-pointer"
+          className="pointer-events-auto hub-glass px-3.5 py-2 flex items-center gap-3 hover:border-[#d5e0ff]/35 transition-colors cursor-pointer"
         >
-          <span
-            className="w-2 h-2 rounded-full transition-colors duration-300"
-            style={{ backgroundColor: activeChapter.accent }}
-          />
-          <span className="font-display text-xs sm:text-sm font-bold tracking-wider text-white">
+          <span className="w-2 h-2 bg-[#d5e0ff]" />
+          <span className="font-display text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#d5e0ff] uppercase">
             FABIO
           </span>
-          <span className="hidden sm:inline font-code text-[11px] text-slate-400">
-            // {activeChapter.index} {activeChapter.shortTitle}
+          <span className="hidden sm:inline font-code text-[10px] tracking-[0.16em] text-[#d5e0ff]/55 uppercase border-l border-[#d5e0ff]/15 pl-3">
+            {activeChapter.index} / {activeChapter.shortTitle}
           </span>
         </button>
 
@@ -75,7 +84,7 @@ export default function ScrollyHud({
             type="button"
             onClick={onToggle3D}
             title={is3DActive ? 'Afficher la version lisible sans 3D' : 'Activer la scène 3D'}
-            className="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#060911]/70 backdrop-blur-md border border-white/10 hover:border-white/25 text-slate-300 hover:text-white font-code text-[10px] sm:text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="hub-glass px-3 py-2 text-[#d5e0ff]/80 hover:text-[#d5e0ff] hover:border-[#d5e0ff]/35 font-code text-[10px] tracking-[0.14em] uppercase flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             {is3DActive ? <FiEyeOff className="text-xs" /> : <FiLayers className="text-xs" />}
             <span className="hidden sm:inline">{is3DActive ? 'Sans 3D' : 'Vue 3D'}</span>
@@ -85,22 +94,22 @@ export default function ScrollyHud({
           <a
             href={CONTACT_INFO.cvUrl}
             download={CONTACT_INFO.cvFilename}
-            className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white font-code text-[10px] sm:text-[11px] flex items-center gap-1.5 transition-colors"
+            className="hub-solid-light px-3.5 py-2 font-code text-[10px] font-semibold tracking-[0.16em] uppercase flex items-center gap-1.5"
           >
-            <FiDownload className="text-xs text-[#10b981]" />
+            <FiDownload className="text-xs" />
             <span>CV</span>
           </a>
         </div>
       </header>
 
-      {/* Desktop Right-Side Chapter Rail (sm+ and 3D mode) */}
+      {/* Desktop Right-Side Architectural Chapter Rail */}
       {is3DActive && (
         <nav
           aria-label="Chapitres du portfolio"
-          className="hidden md:flex fixed top-0 bottom-0 right-5 z-40 items-center pointer-events-none"
+          className="hidden md:flex fixed top-0 bottom-0 right-7 z-40 items-center pointer-events-none"
         >
-          <div className="pointer-events-auto flex flex-col items-end gap-2.5 bg-[#060911]/60 backdrop-blur-xl border border-white/10 rounded-2xl px-2.5 py-3 shadow-2xl">
-            <span className="font-code text-[10px] text-slate-400 self-center pb-1 border-b border-white/10 w-full text-center">
+          <div className="pointer-events-auto hub-glass-deep flex flex-col items-end gap-3 px-3 py-3.5">
+            <span className="font-code text-[10px] tabular-nums text-[#d5e0ff]/75 self-center pb-2 border-b border-[#d5e0ff]/15 w-full text-center tracking-[0.14em]">
               {String(pct).padStart(2, '0')}%
             </span>
 
@@ -111,23 +120,24 @@ export default function ScrollyHud({
                   key={ch.id}
                   type="button"
                   onClick={() => onSelectChapter(idx)}
-                  className="group flex items-center gap-2 cursor-pointer"
+                  className="group flex items-center gap-2.5 cursor-pointer"
                   aria-label={`Aller au chapitre ${ch.shortTitle}`}
                 >
                   <span
-                    className={`font-code text-[10px] tracking-wider transition-all duration-200 ${
+                    className={`font-code text-[10px] uppercase tracking-[0.14em] transition-all duration-200 ${
                       active
-                        ? 'text-white opacity-100 font-semibold'
-                        : 'text-slate-400 opacity-0 group-hover:opacity-100'
+                        ? 'text-[#d5e0ff] opacity-100 font-semibold'
+                        : 'text-[#d5e0ff]/45 opacity-0 group-hover:opacity-100'
                     }`}
                   >
                     {ch.shortTitle}
                   </span>
                   <span
-                    className={`block rounded-full transition-all duration-300 ${
-                      active ? 'w-3 h-3' : 'w-2 h-2 bg-white/25 group-hover:bg-white/60'
+                    className={`block transition-all duration-300 ${
+                      active
+                        ? 'w-2.5 h-2.5 bg-[#d5e0ff] shadow-[0_0_10px_rgba(213,224,255,0.85)]'
+                        : 'w-1.5 h-1.5 bg-[#d5e0ff]/25 group-hover:bg-[#d5e0ff]/70'
                     }`}
-                    style={active ? { backgroundColor: ch.accent, boxShadow: `0 0 10px ${ch.accent}` } : undefined}
                   />
                 </button>
               );
@@ -138,7 +148,7 @@ export default function ScrollyHud({
               onClick={() => onSelectChapter(0)}
               title="Haut de page"
               aria-label="Remonter au début"
-              className="mt-1 pt-2 border-t border-white/10 w-full flex justify-center text-slate-400 hover:text-[#38bdf8] transition-colors cursor-pointer"
+              className="mt-1 pt-2 border-t border-[#d5e0ff]/15 w-full flex justify-center text-[#d5e0ff]/60 hover:text-[#d5e0ff] transition-colors cursor-pointer"
             >
               <FiArrowUp className="text-xs" />
             </button>

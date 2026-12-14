@@ -51,7 +51,6 @@ export default function ScrollyExperience() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Safety timeout so loading overlay never stalls on slow devices
   useEffect(() => {
     if (!is3DActive || isReady) return;
     const timer = setTimeout(() => setIsReady(true), 1800);
@@ -71,25 +70,27 @@ export default function ScrollyExperience() {
     setIsReady(true);
   }, []);
 
-  const scrollToChapter = useCallback((idx) => {
-    if (!is3DActive) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const targetRatio = CHAPTER_SCROLL_TARGETS[idx] ?? 0;
-    window.scrollTo({
-      top: Math.round(maxScroll * targetRatio),
-      behavior: 'smooth',
-    });
-  }, [is3DActive]);
+  const scrollToChapter = useCallback(
+    (idx) => {
+      if (!is3DActive) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const targetRatio = CHAPTER_SCROLL_TARGETS[idx] ?? 0;
+      window.scrollTo({
+        top: Math.round(maxScroll * targetRatio),
+        behavior: 'smooth',
+      });
+    },
+    [is3DActive]
+  );
 
   const toggle3D = useCallback(() => {
     setManual2D((prev) => !prev);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  // Render crisp 2D fallback when reduced motion, no WebGL, or user toggled Sans 3D
   if (!is3DActive) {
     return (
       <>
@@ -106,13 +107,18 @@ export default function ScrollyExperience() {
     );
   }
 
-  // Side alignment alternates cleanly to never mask the 3D monolith on desktop
   const isRightAligned = activeChapterIdx === 2;
   const isBottomCenter = activeChapterIdx === 4;
 
   return (
-    <div ref={scrollContainerRef} className="relative min-h-[540vh] w-full bg-[#060911]">
-      {/* Fixed 3D WebGL Canvas (loaded progressively via React.lazy) */}
+    <div ref={scrollContainerRef} className="relative min-h-[540vh] w-full bg-[#020a19]">
+      {/* Hubtown cobalt ambient radial aura behind 3D canvas */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none hub-ambient-glow opacity-75"
+      />
+
+      {/* Fixed 3D WebGL Canvas (loaded progressively) */}
       <Suspense fallback={null}>
         <MonolithScene
           scrollTriggerRef={scrollContainerRef}
@@ -122,7 +128,7 @@ export default function ScrollyExperience() {
         />
       </Suspense>
 
-      {/* HUD: Loader, Progress Bar, Header & Desktop Chapter Rail */}
+      {/* Architectural HUD */}
       <ScrollyHud
         progress={progress}
         activeChapterIdx={activeChapterIdx}
@@ -132,12 +138,11 @@ export default function ScrollyExperience() {
         onSelectChapter={scrollToChapter}
       />
 
-      {/* Fixed Editorial Overlay Stage */}
-      <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-end md:justify-center px-4 sm:px-8 lg:px-14 pb-14 md:pb-8 pt-16">
-        {/* Subtle gradient scrim on mobile bottom so text stays readable while top 3D sculpture remains clear */}
+      {/* Editorial Overlay Stage */}
+      <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-end md:justify-center px-4 sm:px-10 lg:px-16 pb-14 md:pb-8 pt-16">
         <div
           aria-hidden="true"
-          className="md:hidden fixed inset-x-0 bottom-0 h-[58vh] bg-gradient-to-t from-[#060911] via-[#060911]/88 to-transparent -z-10 pointer-events-none"
+          className="md:hidden fixed inset-x-0 bottom-0 h-[58vh] bg-gradient-to-t from-[#020a19] via-[#020a19]/90 to-transparent -z-10 pointer-events-none"
         />
 
         <div
@@ -145,32 +150,32 @@ export default function ScrollyExperience() {
             isBottomCenter
               ? 'items-center md:justify-end md:h-full md:pb-6'
               : isRightAligned
-              ? 'md:items-end md:pr-12'
+              ? 'md:items-end md:pr-14'
               : 'md:items-start'
           }`}
         >
           {/* CHAPTER 01: ÉVEIL */}
           {activeChapterIdx === 0 && (
-            <article className="max-w-lg max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto space-y-3 sm:space-y-5 pointer-events-auto">
-              <p className="font-code text-[10px] sm:text-xs tracking-[0.2em] text-[#38bdf8] uppercase">
+            <article className="max-w-xl max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto space-y-4 sm:space-y-5 pointer-events-auto">
+              <p className="font-code text-[10px] sm:text-[11px] tracking-[0.2em] text-[#d5e0ff]/70 uppercase">
                 {activeChapter.kicker}
               </p>
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[0.98] text-white">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[0.95] text-[#d5e0ff]">
                 {activeChapter.title}
               </h1>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
+              <p className="text-sm sm:text-base text-[#d5e0ff]/75 leading-relaxed max-w-md font-light">
                 {activeChapter.subtitle}
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-[#d5e0ff]/15">
                 <button
                   type="button"
                   onClick={() => scrollToChapter(1)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 font-code text-[11px] tracking-wider text-white uppercase transition-colors cursor-pointer"
+                  className="hub-solid-light inline-flex items-center gap-2 px-4 py-2 font-code text-[11px] tracking-[0.16em] uppercase cursor-pointer"
                 >
-                  <span>Défiler pour explorer</span>
-                  <FiChevronDown className="text-[#38bdf8] animate-bounce" />
+                  <span>Explorer</span>
+                  <FiChevronDown className="text-xs" />
                 </button>
-                <span className="font-code text-[11px] text-slate-400 hidden sm:inline">
+                <span className="font-code text-[10px] tracking-[0.16em] text-[#d5e0ff]/45 hidden sm:inline">
                   {activeChapter.meta}
                 </span>
               </div>
@@ -180,28 +185,24 @@ export default function ScrollyExperience() {
           {/* CHAPTER 02: ARCHITECTURE */}
           {activeChapterIdx === 1 && (
             <article className="max-w-md max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto space-y-3 sm:space-y-4 pointer-events-auto">
-              <p className="font-code text-[10px] sm:text-xs tracking-[0.2em] text-[#818cf8] uppercase">
+              <p className="font-code text-[10px] sm:text-[11px] tracking-[0.2em] text-[#d5e0ff]/65 uppercase">
                 {activeChapter.kicker}
               </p>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.0] text-white">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[0.98] text-[#d5e0ff]">
                 {activeChapter.title}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#d5e0ff]/70 leading-relaxed font-light">
                 {activeChapter.subtitle}
               </p>
-              <div className="space-y-2 pt-1">
+              <div className="divide-y divide-[#d5e0ff]/15 border-y border-[#d5e0ff]/15 hub-glass">
                 {activeChapter.layers.map((layer) => (
-                  <div
-                    key={layer.label}
-                    className="px-3.5 py-2.5 rounded-xl bg-[#060911]/75 backdrop-blur-md border border-white/10"
-                  >
-                    <div
-                      className="font-code text-[10px] font-semibold uppercase tracking-wider"
-                      style={{ color: layer.color }}
-                    >
-                      // {layer.label}
+                  <div key={layer.label} className="px-4 py-3">
+                    <div className="font-code text-[10px] tracking-[0.16em] text-[#d5e0ff]/60 uppercase">
+                      {layer.label}
                     </div>
-                    <div className="text-xs text-slate-200 mt-0.5">{layer.stack}</div>
+                    <div className="text-xs sm:text-sm text-[#d5e0ff] mt-1 font-normal">
+                      {layer.stack}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -210,32 +211,29 @@ export default function ScrollyExperience() {
 
           {/* CHAPTER 03: CAP BUDGET MADAGASCAR */}
           {activeChapterIdx === 2 && (
-            <article className="max-w-lg w-full max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto space-y-2.5 sm:space-y-4 pointer-events-auto">
+            <article className="max-w-lg w-full max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto space-y-3 sm:space-y-4 pointer-events-auto">
               <div className="space-y-1.5">
-                <p className="font-code text-[10px] sm:text-xs tracking-[0.16em] text-[#34d399] uppercase">
+                <p className="font-code text-[10px] sm:text-[11px] tracking-[0.16em] text-[#d5e0ff]/65 uppercase">
                   {activeChapter.kicker}
                 </p>
-                <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.02] text-white">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.98] text-[#d5e0ff]">
                   {activeChapter.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#d5e0ff]/75 leading-relaxed font-light">
                   {activeChapter.subtitle}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#d5e0ff]/15 divide-y sm:divide-y-0 sm:gap-px bg-[#d5e0ff]/15">
                 {activeChapter.specs.map((spec, idx) => {
                   const icons = [<FiSliders />, <FiUserCheck />, <FiLayers />, <FiShield />];
                   return (
-                    <div
-                      key={spec.title}
-                      className="p-2.5 sm:p-3 rounded-xl bg-[#060911]/75 backdrop-blur-md border border-[#10b981]/25"
-                    >
-                      <div className="flex items-center gap-1.5 font-code text-[10px] text-[#34d399] font-semibold uppercase">
+                    <div key={spec.title} className="p-3 sm:p-3.5 bg-[#020a19]/90 backdrop-blur-md">
+                      <div className="flex items-center gap-1.5 font-code text-[10px] tracking-[0.16em] text-[#d5e0ff] uppercase">
                         {icons[idx]}
                         <span>{spec.title}</span>
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-300 leading-snug mt-1">
+                      <p className="text-[11px] sm:text-xs text-[#d5e0ff]/70 leading-snug mt-1.5 font-light">
                         {spec.text}
                       </p>
                     </div>
@@ -248,10 +246,10 @@ export default function ScrollyExperience() {
                   href={activeChapter.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#060911] font-code text-xs font-bold uppercase tracking-wider transition-colors shadow-[0_0_24px_rgba(16,185,129,0.35)]"
+                  className="hub-solid-light inline-flex items-center gap-2 px-4 py-2.5 font-code text-[11px] font-semibold uppercase tracking-[0.16em]"
                 >
-                  <span>Ouvrir l&apos;application</span>
-                  <FiExternalLink />
+                  <span>Ouvrir le site</span>
+                  <FiExternalLink className="text-xs" />
                 </a>
               </div>
             </article>
@@ -259,27 +257,21 @@ export default function ScrollyExperience() {
 
           {/* CHAPTER 04: FAMATSIANA.MG & SALES TRACKER PRO */}
           {activeChapterIdx === 3 && (
-            <article className="max-w-md w-full max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto space-y-2.5 sm:space-y-4 pointer-events-auto">
+            <article className="max-w-md w-full max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto space-y-3 sm:space-y-4 pointer-events-auto">
               <div>
-                <p className="font-code text-[10px] sm:text-xs tracking-[0.2em] text-[#f59e0b] uppercase">
+                <p className="font-code text-[10px] sm:text-[11px] tracking-[0.2em] text-[#d5e0ff]/65 uppercase">
                   {activeChapter.kicker}
                 </p>
-                <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.02] text-white mt-1">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.98] text-[#d5e0ff] mt-1">
                   {activeChapter.title}
                 </h2>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[#d5e0ff]/15 border border-[#d5e0ff]/15 hub-glass-deep">
                 {activeChapter.projects.map((p) => (
-                  <div
-                    key={p.name}
-                    className="p-3.5 sm:p-4 rounded-xl bg-[#060911]/78 backdrop-blur-md border border-white/10 space-y-1.5"
-                  >
+                  <div key={p.name} className="p-3.5 sm:p-4 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="font-code text-[10px] font-semibold uppercase tracking-wider"
-                        style={{ color: p.accent }}
-                      >
+                      <span className="font-code text-[10px] tracking-[0.16em] text-[#d5e0ff]/60 uppercase">
                         {p.code}
                       </span>
                       {p.url && (
@@ -287,18 +279,20 @@ export default function ScrollyExperience() {
                           href={p.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-code text-[10px] text-[#818cf8] hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1 font-code text-[10px] tracking-[0.14em] uppercase text-[#d5e0ff] hover:underline"
                         >
-                          <span>Voir</span>
+                          <span>Visiter</span>
                           <FiExternalLink />
                         </a>
                       )}
                     </div>
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                    <h3 className="font-display text-lg sm:text-xl font-semibold text-[#d5e0ff]">
                       {p.name}
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">{p.summary}</p>
-                    <p className="font-code text-[10px] text-slate-400 pt-1">{p.stack}</p>
+                    <p className="text-xs text-[#d5e0ff]/75 leading-relaxed font-light">
+                      {p.summary}
+                    </p>
+                    <p className="font-code text-[10px] text-[#d5e0ff]/50 pt-1">{p.stack}</p>
                   </div>
                 ))}
               </div>
@@ -307,15 +301,15 @@ export default function ScrollyExperience() {
 
           {/* CHAPTER 05: CONVERGENCE & CONTACT */}
           {activeChapterIdx === 4 && (
-            <article className="w-full max-w-2xl max-h-[calc(100dvh-7.5rem)] md:max-h-[calc(100dvh-4.5rem)] overflow-y-auto space-y-2.5 sm:space-y-4 pointer-events-auto">
+            <article className="w-full max-w-2xl max-h-[calc(100dvh-7.5rem)] md:max-h-[calc(100dvh-4.5rem)] overflow-y-auto space-y-3 sm:space-y-4 pointer-events-auto">
               <div className="text-center space-y-1.5">
-                <p className="font-code text-[10px] sm:text-xs tracking-[0.2em] text-[#38bdf8] uppercase">
+                <p className="font-code text-[10px] sm:text-[11px] tracking-[0.2em] text-[#d5e0ff]/65 uppercase">
                   {activeChapter.kicker}
                 </p>
-                <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#d5e0ff]">
                   {activeChapter.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                <p className="text-xs sm:text-sm text-[#d5e0ff]/70 max-w-lg mx-auto font-light">
                   {activeChapter.subtitle}
                 </p>
               </div>
@@ -325,13 +319,13 @@ export default function ScrollyExperience() {
         </div>
       </div>
 
-      {/* Mobile Bottom Chapter Scrubber Pill */}
+      {/* Mobile Bottom Architectural Scrubber Bar */}
       <nav
         aria-label="Navigation chapitres mobile"
         className="md:hidden fixed bottom-2.5 inset-x-0 z-40 flex justify-center px-3 pointer-events-none"
       >
-        <div className="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#060911]/80 backdrop-blur-xl border border-white/10 shadow-xl">
-          <span className="font-code text-[10px] text-slate-400">
+        <div className="pointer-events-auto hub-glass-deep flex items-center gap-2.5 px-3 py-1.5 shadow-2xl">
+          <span className="font-code text-[10px] tabular-nums text-[#d5e0ff]/60">
             {activeChapter.index}/05
           </span>
           <div className="flex items-center gap-1.5">
@@ -343,15 +337,14 @@ export default function ScrollyExperience() {
                   type="button"
                   onClick={() => scrollToChapter(idx)}
                   aria-label={`Chapitre ${ch.shortTitle}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    active ? 'w-5' : 'w-2 bg-white/25'
+                  className={`h-1.5 transition-all duration-300 cursor-pointer ${
+                    active ? 'w-5 bg-[#d5e0ff]' : 'w-1.5 bg-[#d5e0ff]/25'
                   }`}
-                  style={active ? { backgroundColor: ch.accent } : undefined}
                 />
               );
             })}
           </div>
-          <span className="font-code text-[10px] text-white font-medium truncate max-w-[90px]">
+          <span className="font-code text-[10px] uppercase tracking-[0.12em] text-[#d5e0ff] truncate max-w-[92px]">
             {activeChapter.shortTitle}
           </span>
         </div>

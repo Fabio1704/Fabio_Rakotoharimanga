@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --bg-abyss: #060911;
-  --surface: #0d1424;
-  --accent-cyan: #38bdf8;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-indigo: #818cf8;
+  --hub-navy: #020a19;
+  --hub-cobalt: #052261;
+  --hub-ice: #d5e0ff;
+  --hub-ice-dim: rgba(213, 224, 255, 0.55);
+  --hub-hairline: rgba(213, 224, 255, 0.12);
+  --hub-glass: rgba(213, 224, 255, 0.05);
 }
 
 html {
-  font-family: 'Inter', sans-serif;
-  background-color: #060911;
-  color: #f8fafc;
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #020a19;
+  color: #d5e0ff;
   overflow-x: hidden;
   width: 100%;
 }
 
 body {
-  background-color: #060911;
-  color: #f8fafc;
+  background-color: #020a19;
+  color: #d5e0ff;
   overflow-x: hidden;
   width: 100%;
   position: relative;
@@ -35,30 +35,73 @@ body {
   min-height: 100dvh;
 }
 
-/* Subtle architectural grid overlay */
-.atelier-grid {
-  background-size: 48px 48px;
+/* Hubtown Architectural Hairlines & Frosted Surfaces */
+.hub-glass {
+  background: rgba(213, 224, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(213, 224, 255, 0.14);
+}
+
+.hub-glass-deep {
+  background: rgba(2, 10, 25, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(213, 224, 255, 0.14);
+}
+
+.hub-solid-light {
+  background-color: #d5e0ff;
+  border: 1px solid rgba(213, 224, 255, 0.4);
+  color: #020a19;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.hub-solid-light:hover {
+  background-color: #020a19;
+  color: #d5e0ff;
+  border-color: rgba(213, 224, 255, 0.5);
+}
+
+.hub-solid-dark {
+  background-color: rgba(2, 10, 25, 0.65);
+  border: 1px solid rgba(213, 224, 255, 0.25);
+  color: #d5e0ff;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.hub-solid-dark:hover {
+  background-color: #d5e0ff;
+  color: #020a19;
+}
+
+.hub-ambient-glow {
+  background: radial-gradient(circle, rgba(5, 34, 97, 0.75) 0%, rgba(5, 34, 97, 0) 60%);
+}
+
+/* Subtle architectural blueprint grid */
+.hub-blueprint-grid {
+  background-size: 64px 64px;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(213, 224, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(213, 224, 255, 0.04) 1px, transparent 1px);
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060911;
+  background: #020a19;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 9999px;
+  background: rgba(213, 224, 255, 0.18);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: rgba(213, 224, 255, 0.38);
 }
 
 /* Respect reduced motion preference */
