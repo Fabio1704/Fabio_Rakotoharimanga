@@ -3,28 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --hub-navy: #020a19;
-  --hub-cobalt: #052261;
-  --hub-ice: #d5e0ff;
-  --hub-ice-dim: rgba(213, 224, 255, 0.55);
-  --hub-hairline: rgba(213, 224, 255, 0.12);
-  --hub-glass: rgba(213, 224, 255, 0.05);
+  color-scheme: dark;
+  --fg: #fff6ee;
+  --card: rgba(32, 24, 54, 0.88);
+  --hot: #ffb36b;
 }
 
 html {
-  font-family: 'Space Grotesk', sans-serif;
-  background-color: #020a19;
-  color: #d5e0ff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background-color: #2b2354;
+  color: #fff6ee;
   overflow-x: hidden;
   width: 100%;
 }
 
 body {
-  background-color: #020a19;
-  color: #d5e0ff;
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(#2b2354, #8a4a6e 55%, #f08a5d) fixed #2b2354;
+  color: var(--fg);
   overflow-x: hidden;
   width: 100%;
-  position: relative;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -35,76 +36,41 @@ body {
   min-height: 100dvh;
 }
 
-/* Hubtown Architectural Hairlines & Frosted Surfaces */
-.hub-glass {
-  background: rgba(213, 224, 255, 0.05);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(213, 224, 255, 0.14);
+.city-card {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 179, 107, 0.22);
+  box-shadow: 0 24px 55px rgba(15, 10, 32, 0.55);
 }
 
-.hub-glass-deep {
-  background: rgba(2, 10, 25, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(213, 224, 255, 0.14);
+.city-pill {
+  border: 1px solid var(--hot);
+  border-radius: 9999px;
+  padding: 4px 13px;
+  font-size: 13px;
+  color: #fff6ee;
+  background: rgba(255, 179, 107, 0.08);
 }
 
-.hub-solid-light {
-  background-color: #d5e0ff;
-  border: 1px solid rgba(213, 224, 255, 0.4);
-  color: #020a19;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.hub-solid-light:hover {
-  background-color: #020a19;
-  color: #d5e0ff;
-  border-color: rgba(213, 224, 255, 0.5);
-}
-
-.hub-solid-dark {
-  background-color: rgba(2, 10, 25, 0.65);
-  border: 1px solid rgba(213, 224, 255, 0.25);
-  color: #d5e0ff;
-  transition: color 0.3s ease, background-color 0.3s ease;
-}
-
-.hub-solid-dark:hover {
-  background-color: #d5e0ff;
-  color: #020a19;
-}
-
-.hub-ambient-glow {
-  background: radial-gradient(circle, rgba(5, 34, 97, 0.75) 0%, rgba(5, 34, 97, 0) 60%);
-}
-
-/* Subtle architectural blueprint grid */
-.hub-blueprint-grid {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(213, 224, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(213, 224, 255, 0.04) 1px, transparent 1px);
-}
-
-/* Scrollbar styling */
+/* Custom scrollbar matching twilight theme */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #020a19;
+  background: #1f173c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(213, 224, 255, 0.18);
+  background: rgba(255, 179, 107, 0.45);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(213, 224, 255, 0.38);
+  background: #ffb36b;
 }
 
-/* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
