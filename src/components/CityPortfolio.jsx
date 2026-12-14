@@ -157,9 +157,9 @@ export default function CityPortfolio() {
         </nav>
       )}
 
-      {/* Floating Avatar Guide Speech Bubble (Desktop bottom-right, Mobile top-left below header) */}
+      {/* Floating Avatar Guide Speech Bubble (Desktop bottom-right only; hidden on mobile) */}
       {show3D && (
-        <div className="fixed top-14 left-4 md:top-auto md:left-auto md:bottom-5 md:right-5 z-20 pointer-events-none max-w-[calc(100vw-2rem)] sm:max-w-xs">
+        <div className="hidden md:block fixed bottom-5 right-5 z-20 pointer-events-none max-w-xs">
           <button
             type="button"
             onClick={() => scrollToDistrict(currentPrompt.next)}
