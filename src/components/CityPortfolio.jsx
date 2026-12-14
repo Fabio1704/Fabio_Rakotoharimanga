@@ -52,6 +52,17 @@ export default function CityPortfolio() {
     }
   };
 
+  const driverPrompts = [
+    { text: 'Avancez pour voir mes compétences !', next: 'web' },
+    { text: 'Quartier Web : React, Django, Hono — continuez !', next: 'mobile' },
+    { text: 'Quartier Mobile & Jeu : Flutter, Expo, Godot !', next: 'data' },
+    { text: 'Données, Docker & Cloudflare D1 — on continue !', next: 'projects' },
+    { text: 'Découvrez mes réalisations concrètes !', next: 'education' },
+    { text: 'Mon parcours à l’INSI & mes langues !', next: 'contact' },
+    { text: 'Arrivée ! Écrivons votre prochain projet.', next: 'intro' },
+  ];
+  const currentPrompt = driverPrompts[activeIdx] || driverPrompts[0];
+
   const intro = CITY_DISTRICTS[0];
   const webDistrict = CITY_DISTRICTS[1];
   const mobileDistrict = CITY_DISTRICTS[2];
@@ -146,11 +157,40 @@ export default function CityPortfolio() {
         </nav>
       )}
 
+      {/* Floating Avatar Guide Speech Bubble (Desktop bottom-right, Mobile top-left below header) */}
+      {show3D && (
+        <div className="fixed top-14 left-4 md:top-auto md:left-auto md:bottom-5 md:right-5 z-20 pointer-events-none max-w-[calc(100vw-2rem)] sm:max-w-xs">
+          <button
+            type="button"
+            onClick={() => scrollToDistrict(currentPrompt.next)}
+            title="Cliquer pour avancer au quartier suivant"
+            className="pointer-events-auto city-card rounded-2xl px-3 py-2 flex items-center gap-2.5 text-left hover:border-[#ffb36b] transition-all shadow-xl cursor-pointer group"
+          >
+            <div className="relative shrink-0">
+              <img
+                src={profileImg}
+                alt="Fabio au volant"
+                className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#ffb36b]"
+              />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#56d6a0] border border-[#201836]" />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10px] font-mono uppercase tracking-wider text-[#ffb36b]">
+                Fabio · En route →
+              </span>
+              <span className="block text-xs text-[#fff6ee] font-medium leading-snug group-hover:text-[#ffb36b] transition-colors">
+                {currentPrompt.text}
+              </span>
+            </div>
+          </button>
+        </div>
+      )}
+
       {/* MODE 3D: Fixed 3D Twilight City + 7 Scrollytelling Sections */}
       {show3D ? (
         <>
           <Suspense fallback={null}>
-            <CityScene onProgress={handleProgress} onWebGLError={handleWebGLError} />
+            <CityScene profileUrl={profileImg} onProgress={handleProgress} onWebGLError={handleWebGLError} />
           </Suspense>
 
           <main className="relative z-10">
