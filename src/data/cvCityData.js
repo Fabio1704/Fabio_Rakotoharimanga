@@ -85,7 +85,6 @@ export const CITY_DISTRICTS = [
         url: 'https://cap-budget-madagascar-zn275j.freebuff.site',
         description:
           "Application de budget et d'épargne en français (montants en ariary) : tableau de bord, transactions, budgets, objectifs, réglages, recherche clavier, thème clair/sombre. Essai sans inscription, e-mail, Google et mot de passe oublié.",
-        tech: 'React 19, TypeScript, Vite, TanStack Query, Motion · API Hono sur Cloudflare Workers · base D1 · 1 session/utilisateur, filtrage par propriétaire, mutations même origine.',
       },
       {
         name: 'Famatsiana.mg — Mémoire Licence 2',
