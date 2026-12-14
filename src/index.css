@@ -2,25 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-abyss: #060911;
+  --surface: #0d1424;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-indigo: #818cf8;
+}
+
 html {
   font-family: 'Inter', sans-serif;
-  background-color: #0b0f19;
+  background-color: #060911;
+  color: #f8fafc;
   overflow-x: hidden;
   width: 100%;
 }
 
-:root {
-  --color-primary: #38bdf8;
-  --color-accent: #94a3b8;
-  --bg: #0b0f19;
-  --card: #111726;
-  --muted: #94a3b8;
-  --text: #f8fafc;
-  --divider: rgba(255, 255, 255, 0.08);
-}
-
 body {
-  background-color: #0b0f19;
+  background-color: #060911;
   color: #f8fafc;
   overflow-x: hidden;
   width: 100%;
@@ -30,119 +30,43 @@ body {
 }
 
 #root {
-  overflow-x: hidden;
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
 }
 
-/* Coding Background Grid & Gutter */
-.coding-grid-bg {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+/* Subtle architectural grid overlay */
+.atelier-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
 }
 
-.coding-dot-bg {
-  background-size: 24px 24px;
-  background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 0);
-}
-
-/* Scotch Tape Effect (like in the images) */
-.scotch-tape {
-  position: absolute;
-  height: 22px;
-  width: 75px;
-  background: rgba(240, 248, 255, 0.55);
-  backdrop-filter: blur(2px);
-  border-left: 2px dashed rgba(255, 255, 255, 0.4);
-  border-right: 2px dashed rgba(255, 255, 255, 0.4);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-  z-index: 20;
-  pointer-events: none;
-}
-
-.scotch-tape-blue {
-  background: rgba(186, 230, 253, 0.65);
-  border-left: 2px dashed rgba(56, 189, 248, 0.5);
-  border-right: 2px dashed rgba(56, 189, 248, 0.5);
-}
-
-.scotch-tape-yellow {
-  background: rgba(254, 240, 138, 0.65);
-  border-left: 2px dashed rgba(234, 179, 8, 0.5);
-  border-right: 2px dashed rgba(234, 179, 8, 0.5);
-}
-
-/* Polaroid Card */
-.polaroid-frame {
-  background: #ffffff;
-  padding: 10px 10px 24px 10px;
-  box-shadow: 0 14px 28px rgba(0,0,0,0.35), 0 10px 10px rgba(0,0,0,0.22);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.polaroid-frame:hover {
-  transform: scale(1.03) rotate(0deg) !important;
-  z-index: 30;
-}
-
-/* Wavy brush badge for skills */
-.wavy-badge {
-  border-radius: 9999px;
-  padding: 6px 16px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: transform 0.2s ease;
-}
-
-.wavy-badge:hover {
-  transform: translateY(-2px);
-}
-
-/* Folder Tab / Polygon Clips */
-.folder-tab-left {
-  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
-}
-
-.folder-tab-angular {
-  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 100%, 0 100%);
-}
-
-/* Handwritten squiggly underline */
-.hand-underline {
-  background-repeat: no-repeat;
-  background-position: bottom left;
-  background-size: 100% 6px;
-}
-
-/* Pixel border outline */
-.pixel-box {
-  box-shadow: 
-    0 -3px 0 0 #000,
-    0 3px 0 0 #000,
-    -3px 0 0 0 #000,
-    3px 0 0 0 #000;
-}
-
-/* Custom code editor scrollbar */
+/* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #060911;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
-  border-radius: 4px;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

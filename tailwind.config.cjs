@@ -7,8 +7,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        pixel: ['"Silkscreen"', '"Press Start 2P"', 'monospace'],
-        handwriting: ['"Caveat"', 'cursive'],
+        display: ['"Syne"', '"Inter"', 'sans-serif'],
+        pixel: ['"JetBrains Mono"', 'monospace'],
         code: ['"JetBrains Mono"', 'monospace'],
         sans: ['"Inter"', 'sans-serif'],
       },
