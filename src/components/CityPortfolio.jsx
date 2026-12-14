@@ -1,7 +1,9 @@
 import React, { useState, useRef, useCallback, Suspense, lazy } from 'react';
-import { FiDownload, FiExternalLink, FiChevronDown, FiEyeOff, FiLayers } from 'react-icons/fi';
+import { FiDownload, FiExternalLink, FiChevronDown, FiEyeOff, FiLayers, FiGlobe, FiCamera } from 'react-icons/fi';
+import { IoGameControllerOutline, IoBasketballOutline } from 'react-icons/io5';
 import profileImg from '../assets/profile.png';
 import { CV_PROFILE, CITY_DISTRICTS } from '../data/cvCityData';
+import { SkillIcon } from '../data/skillIcons';
 import ContactFormCard from './ContactFormCard';
 
 const CityScene = lazy(() => import('./CityScene'));
@@ -219,8 +221,9 @@ export default function CityPortfolio() {
                 </p>
                 <ul className="flex flex-wrap gap-2 mt-5">
                   {webDistrict.skills.map((s) => (
-                    <li key={s} className="city-pill">
-                      {s}
+                    <li key={s} className="city-pill inline-flex items-center gap-1.5">
+                      <SkillIcon name={s} className="text-sm shrink-0" />
+                      <span>{s}</span>
                     </li>
                   ))}
                 </ul>
@@ -241,8 +244,9 @@ export default function CityPortfolio() {
                 </p>
                 <ul className="flex flex-wrap gap-2 mt-5">
                   {mobileDistrict.skills.map((s) => (
-                    <li key={s} className="city-pill !border-[#4fa8ff]">
-                      {s}
+                    <li key={s} className="city-pill !border-[#4fa8ff] inline-flex items-center gap-1.5">
+                      <SkillIcon name={s} className="text-sm shrink-0" />
+                      <span>{s}</span>
                     </li>
                   ))}
                 </ul>
@@ -263,8 +267,9 @@ export default function CityPortfolio() {
                 </p>
                 <ul className="flex flex-wrap gap-2 mt-5">
                   {dataDistrict.skills.map((s) => (
-                    <li key={s} className="city-pill !border-[#56d6a0]">
-                      {s}
+                    <li key={s} className="city-pill !border-[#56d6a0] inline-flex items-center gap-1.5">
+                      <SkillIcon name={s} className="text-sm shrink-0" />
+                      <span>{s}</span>
                     </li>
                   ))}
                 </ul>
@@ -349,8 +354,9 @@ export default function CityPortfolio() {
                   </div>
                   <ul className="flex flex-wrap gap-2">
                     {educationDistrict.languages.map((lang) => (
-                      <li key={lang} className="city-pill !border-[#ff6f7d] !text-xs">
-                        {lang}
+                      <li key={lang} className="city-pill !border-[#ff6f7d] !text-xs inline-flex items-center gap-1.5">
+                        <FiGlobe className="text-[#ff6f7d] text-xs shrink-0" />
+                        <span>{lang}</span>
                       </li>
                     ))}
                   </ul>
@@ -361,11 +367,19 @@ export default function CityPortfolio() {
                     Centres d&apos;intérêt
                   </div>
                   <ul className="flex flex-wrap gap-2">
-                    {educationDistrict.interests.map((item) => (
-                      <li key={item} className="city-pill !text-xs">
-                        {item}
-                      </li>
-                    ))}
+                    {educationDistrict.interests.map((item, idx) => {
+                      const interestIcons = [
+                        <FiCamera className="text-[#fde047] text-xs shrink-0" />,
+                        <IoGameControllerOutline className="text-[#4fa8ff] text-xs shrink-0" />,
+                        <IoBasketballOutline className="text-[#ffb36b] text-xs shrink-0" />,
+                      ];
+                      return (
+                        <li key={item} className="city-pill !text-xs inline-flex items-center gap-1.5">
+                          {interestIcons[idx]}
+                          <span>{item}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </article>
@@ -474,10 +488,11 @@ export default function CityPortfolio() {
                       {d.skills.map((s) => (
                         <li
                           key={s}
-                          className="city-pill !text-xs !px-2.5 !py-1"
+                          className="city-pill !text-xs !px-2.5 !py-1 inline-flex items-center gap-1.5"
                           style={{ borderColor: d.hue }}
                         >
-                          {s}
+                          <SkillIcon name={s} className="text-xs shrink-0" />
+                          <span>{s}</span>
                         </li>
                       ))}
                     </ul>
@@ -551,8 +566,9 @@ export default function CityPortfolio() {
                   </div>
                   <ul className="flex flex-wrap gap-2">
                     {educationDistrict.languages.map((lang) => (
-                      <li key={lang} className="city-pill !border-[#ff6f7d] !text-xs">
-                        {lang}
+                      <li key={lang} className="city-pill !border-[#ff6f7d] !text-xs inline-flex items-center gap-1.5">
+                        <FiGlobe className="text-[#ff6f7d] text-xs shrink-0" />
+                        <span>{lang}</span>
                       </li>
                     ))}
                   </ul>
@@ -562,11 +578,19 @@ export default function CityPortfolio() {
                     Centres d&apos;intérêt
                   </div>
                   <ul className="flex flex-wrap gap-2">
-                    {educationDistrict.interests.map((item) => (
-                      <li key={item} className="city-pill !text-xs">
-                        {item}
-                      </li>
-                    ))}
+                    {educationDistrict.interests.map((item, idx) => {
+                      const interestIcons = [
+                        <FiCamera className="text-[#fde047] text-xs shrink-0" />,
+                        <IoGameControllerOutline className="text-[#4fa8ff] text-xs shrink-0" />,
+                        <IoBasketballOutline className="text-[#ffb36b] text-xs shrink-0" />,
+                      ];
+                      return (
+                        <li key={item} className="city-pill !text-xs inline-flex items-center gap-1.5">
+                          {interestIcons[idx]}
+                          <span>{item}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </article>

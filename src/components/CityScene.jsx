@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import * as THREE from 'three';
+import { DISTRICT_FLOATING_ICONS } from '../data/skillIcons';
 
 function createWindowTexture() {
   const k = document.createElement('canvas');
@@ -17,6 +19,97 @@ function createWindowTexture() {
     }
   }
   return new THREE.CanvasTexture(k);
+}
+
+function createFloatingIconSpriteTexture(IconComp, label, iconColor, districtColorHex) {
+  const size = 192;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  const drawBadge = (img) => {
+    ctx.clearRect(0, 0, size, size);
+
+    // Outer ambient glow
+    const cx = size / 2;
+    const cy = size / 2 - 12;
+    const glow = ctx.createRadialGradient(cx, cy, 18, cx, cy, 74);
+    glow.addColorStop(0, `${districtColorHex}44`);
+    glow.addColorStop(1, 'rgba(32, 24, 54, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dark twilight circular glass badge
+    ctx.fillStyle = 'rgba(26, 18, 46, 0.9)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = iconColor || districtColorHex;
+    ctx.stroke();
+
+    // Vector SVG icon centered inside circle
+    if (img) {
+      ctx.drawImage(img, cx - 28, cy - 28, 56, 56);
+    }
+
+    // Crisp label pill below badge
+    ctx.font = '600 20px "Space Grotesk", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const textWidth = Math.min(168, ctx.measureText(label).width + 24);
+    const pillY = size - 24;
+
+    ctx.fillStyle = 'rgba(20, 14, 38, 0.9)';
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(cx - textWidth / 2, pillY - 14, textWidth, 28, 14);
+    } else {
+      ctx.rect(cx - textWidth / 2, pillY - 14, textWidth, 28);
+    }
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = `${districtColorHex}aa`;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff6ee';
+    ctx.fillText(label, cx, pillY + 1);
+
+    texture.needsUpdate = true;
+  };
+
+  // Draw initial frame immediately
+  drawBadge(null);
+
+  // Convert real react-icons SVG into Image and paint onto CanvasTexture
+  try {
+    let svgMarkup = renderToStaticMarkup(<IconComp size={64} color={iconColor} />);
+    if (!svgMarkup.includes('xmlns=')) {
+      svgMarkup = svgMarkup.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      drawBadge(img);
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  } catch {
+    // Badge still renders cleanly with label if SVG serialization fails
+  }
+
+  return texture;
 }
 
 export default function CityScene({ onProgress, onWebGLError }) {
@@ -75,8 +168,10 @@ export default function CityScene({ onProgress, onWebGLError }) {
 
       // 6 Districts along the avenue matching the CV chapters
       const hues = [0xf2a65a, 0x4fa8ff, 0x56d6a0, 0xc78bff, 0xff6f7d, 0xffd166];
+      const hueStrings = ['#f2a65a', '#4fa8ff', '#56d6a0', '#c78bff', '#ff6f7d', '#ffd166'];
       const districts = [];
       const towers = [];
+      const floatingIcons = [];
       const buildingBaseMatCache = {};
 
       for (let n = 0; n < 6; n++) {
@@ -104,6 +199,48 @@ export default function CityScene({ onProgress, onWebGLError }) {
             towers.push(b);
           }
         }
+
+        // Create floating holographic skill icon sprites hovering above district n
+        const iconsForDistrict = DISTRICT_FLOATING_ICONS[n] || [];
+        iconsForDistrict.forEach((item, idx) => {
+          const iconTex = createFloatingIconSpriteTexture(
+            item.Icon,
+            item.label,
+            item.color,
+            hueStrings[n]
+          );
+          const spriteMat = new THREE.SpriteMaterial({
+            map: iconTex,
+            transparent: true,
+            depthWrite: false,
+            opacity: 0.95,
+          });
+          disposables.push(iconTex, spriteMat);
+
+          const sprite = new THREE.Sprite(spriteMat);
+          const angle = (idx / iconsForDistrict.length) * Math.PI * 2;
+          const radius = iconsForDistrict.length > 4 ? 5.6 + (idx % 2) * 1.6 : 4.8;
+          const baseY = 10.5 + (idx % 3) * 1.9;
+          sprite.scale.set(2.9, 2.9, 1);
+          sprite.position.set(
+            x + Math.cos(angle) * radius,
+            baseY,
+            z + Math.sin(angle) * radius
+          );
+          scene.add(sprite);
+          floatingIcons.push({
+            sprite,
+            mat: spriteMat,
+            cx: x,
+            cz: z,
+            baseY,
+            angle,
+            radius,
+            speed: 0.25 + (idx % 3) * 0.08,
+            phase: idx * 0.9 + n * 1.3,
+            districtIndex: n,
+          });
+        });
       }
 
       // Distant city silhouette skyline for depth
@@ -139,7 +276,6 @@ export default function CityScene({ onProgress, onWebGLError }) {
       window.addEventListener('resize', resize);
       resize();
 
-      // 7 camera keyframes: Intro -> 5 intermediate districts -> Overview Finale
       const getKeyframes = () => {
         const k = [[[0, 34, 52], [wide ? -12 : 0, 0, -30]]];
         districts.slice(0, 5).forEach(([x, z]) => {
@@ -165,9 +301,11 @@ export default function CityScene({ onProgress, onWebGLError }) {
       };
 
       let p = getScrollProg();
+      const clock = new THREE.Clock();
 
       const frame = () => {
         rafId = requestAnimationFrame(frame);
+        const elapsed = clock.getElapsedTime();
         const target = getScrollProg();
         p += (target - p) * (calm ? 1 : 0.07);
 
@@ -184,6 +322,24 @@ export default function CityScene({ onProgress, onWebGLError }) {
         towers.forEach((m) => {
           const g = calm ? 1 : Math.min(1, Math.max(0.14, 1.7 - Math.abs(t - (m.userData.n + 1)) * 0.85));
           m.scale.y = m.userData.h * g;
+        });
+
+        // Animate floating holographic skill icons orbiting & bobbing over each district
+        floatingIcons.forEach((fi) => {
+          const proximity = calm
+            ? 1
+            : Math.min(1, Math.max(0.25, 1.65 - Math.abs(t - (fi.districtIndex + 1)) * 0.75));
+          const currentAngle = fi.angle + (calm ? 0 : elapsed * fi.speed);
+          const bob = calm ? 0 : Math.sin(elapsed * 1.6 + fi.phase) * 0.65;
+
+          fi.sprite.position.set(
+            fi.cx + Math.cos(currentAngle) * fi.radius,
+            fi.baseY * (0.45 + 0.55 * proximity) + bob,
+            fi.cz + Math.sin(currentAngle) * fi.radius
+          );
+          const s = (wide ? 2.85 : 3.2) * (0.65 + 0.45 * proximity);
+          fi.sprite.scale.set(s, s, 1);
+          fi.mat.opacity = 0.45 + 0.55 * proximity;
         });
 
         vehicle.position.z = 14 - p * 175;
