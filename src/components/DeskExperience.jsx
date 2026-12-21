@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import { FiArrowLeft, FiChevronsDown, FiSun } from 'react-icons/fi';
 import { INNER_PORTFOLIO_CONFIG } from '../config/innerPortfolio';
 import InnerPortfolioPage from '../pages/InnerPortfolioPage';
@@ -44,8 +44,24 @@ export default function DeskExperience() {
   }, []);
 
   const showDesk3D = webglOk && !isMobile && !calm;
-  const entered = showDesk3D && progress >= 0.96;
+  const entered = showDesk3D && progress >= 0.95;
   const shouldMountScreen = showDesk3D && progress >= 0.2;
+  const [whitePhase, setWhitePhase] = useState('none');
+
+  // Maintient la lumière blanche en plein écran un instant à l'entrée, puis la dissout sur le portfolio classique
+  useLayoutEffect(() => {
+    if (!entered) {
+      setWhitePhase('none');
+      return;
+    }
+    setWhitePhase('cover');
+    const tFade = setTimeout(() => setWhitePhase('fadeout'), 160);
+    const tDone = setTimeout(() => setWhitePhase('none'), 900);
+    return () => {
+      clearTimeout(tFade);
+      clearTimeout(tDone);
+    };
+  }, [entered]);
 
   const toggleLamp = useCallback(() => {
     setLampOn((prev) => !prev);
@@ -128,7 +144,10 @@ export default function DeskExperience() {
 
   const introOpacity = Math.max(0, 1 - progress / 0.25);
   const notifOpacity = Math.max(0, 1 - progress / 0.48);
-  const flashOpacity = Math.max(0, 1 - Math.abs(progress - 0.9) / 0.07);
+  const bloomOpacity = entered ? 0 : Math.min(1, Math.max(0, (progress - 0.72) / 0.16));
+  const scrollWhiteOpacity = Math.min(1, Math.max(0, (progress - 0.8) / 0.13));
+  const fullWhiteOpacity = entered ? (whitePhase === 'cover' ? 1 : 0) : scrollWhiteOpacity;
+  const isFadingOutWhite = entered && whitePhase === 'fadeout';
 
   return (
     <div className="relative w-full min-h-screen bg-[#0c0a14] text-[#f4f2ff]">
@@ -217,25 +236,34 @@ export default function DeskExperience() {
             </p>
           </div>
 
-          {/* Flash de transition à l'entrée de l'écran */}
+          {/* Halo lumineux initial qui rayonne depuis le centre de l'écran */}
           <div
-            id="flash"
+            id="flash-bloom"
             style={{
-              opacity: flashOpacity,
-              background: 'radial-gradient(circle, #fff, #8b9bff 40%, transparent 75%)',
+              opacity: bloomOpacity,
+              background: 'radial-gradient(circle, #ffffff 0%, #f3e8ff 36%, rgba(192,132,252,0.45) 68%, transparent 100%)',
             }}
-            className="absolute inset-0 pointer-events-none z-[25]"
+            className="fixed inset-0 pointer-events-none z-[44]"
           />
 
-          {/* Conteneur interactif isolé de l'autre portfolio à l'intérieur de l'écran */}
+          {/* Voile de lumière blanche recouvrant 100 % de la page avant de révéler le portfolio classique */}
+          <div
+            id="flash"
+            style={{ opacity: fullWhiteOpacity }}
+            className={`fixed inset-0 bg-white pointer-events-none z-[45] ${
+              isFadingOutWhite ? 'transition-opacity duration-700 ease-out' : ''
+            }`}
+          />
+
+          {/* Conteneur interactif isolé du portfolio classique à l'intérieur de l'écran */}
           <div
             aria-hidden={!entered}
-            className={`absolute inset-0 z-20 bg-[#0b0f19] transition-opacity duration-500 ${
-              entered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            className={`absolute inset-0 z-20 bg-[#0b0f19] ${
+              entered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none transition-opacity duration-200'
             }`}
           >
             {entered && (
-              <div className="fixed top-3 left-3 sm:top-4 sm:left-4 z-50 flex items-center gap-2">
+              <div className="fixed top-3 left-3 sm:top-4 sm:left-4 z-40 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={exitScreenToDesk}
