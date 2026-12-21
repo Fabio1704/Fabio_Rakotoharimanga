@@ -30,6 +30,7 @@ export default function Desk3DScene({
   lampOn,
   paused,
   onToggleLamp,
+  onEnterScreen,
   onProgress,
   onWebGLError,
 }) {
@@ -37,6 +38,7 @@ export default function Desk3DScene({
   const lampOnRef = useRef(lampOn);
   const pausedRef = useRef(paused);
   const toggleLampRef = useRef(onToggleLamp);
+  const enterScreenRef = useRef(onEnterScreen);
   const onProgressRef = useRef(onProgress);
 
   const resumeRenderRef = useRef(null);
@@ -55,6 +57,10 @@ export default function Desk3DScene({
   useEffect(() => {
     toggleLampRef.current = onToggleLamp;
   }, [onToggleLamp]);
+
+  useEffect(() => {
+    enterScreenRef.current = onEnterScreen;
+  }, [onEnterScreen]);
 
   useEffect(() => {
     onProgressRef.current = onProgress;
@@ -447,14 +453,16 @@ export default function Desk3DScene({
       let sx = 0;
       let sy = 0;
 
-      const hitTestLamp = (clientX, clientY) => {
+      const hitTestTarget = (clientX, clientY) => {
         const rect = renderer.domElement.getBoundingClientRect();
         pointerNdc.set(
           ((clientX - rect.left) / rect.width) * 2 - 1,
           -((clientY - rect.top) / rect.height) * 2 + 1
         );
         raycaster.setFromCamera(pointerNdc, camera);
-        return raycaster.intersectObject(lampHit).length > 0;
+        if (raycaster.intersectObject(lampHit).length > 0) return 'lamp';
+        if (raycaster.intersectObject(scrMesh).length > 0) return 'screen';
+        return null;
       };
 
       const onPointerMove = (e) => {
@@ -464,13 +472,16 @@ export default function Desk3DScene({
           renderer.domElement.style.cursor = '';
           return;
         }
-        renderer.domElement.style.cursor = hitTestLamp(e.clientX, e.clientY) ? 'pointer' : '';
+        renderer.domElement.style.cursor = hitTestTarget(e.clientX, e.clientY) ? 'pointer' : '';
       };
 
       const onPointerDown = (e) => {
         if (pausedRef.current) return;
-        if (hitTestLamp(e.clientX, e.clientY)) {
-          if (toggleLampRef.current) toggleLampRef.current();
+        const target = hitTestTarget(e.clientX, e.clientY);
+        if (target === 'lamp' && toggleLampRef.current) {
+          toggleLampRef.current();
+        } else if (target === 'screen' && enterScreenRef.current) {
+          enterScreenRef.current();
         }
       };
 
@@ -479,6 +490,20 @@ export default function Desk3DScene({
 
       // --- 10. GSAP SCROLLTRIGGER SCRUBBING ---
       const scrollState = { p: 0 };
+      const updateRawScrollFallback = () => {
+        const max = storyEl.offsetHeight - window.innerHeight;
+        if (max <= 0) return 0;
+        return Math.min(1, Math.max(0, -storyEl.getBoundingClientRect().top / max));
+      };
+
+      let lastReportedP = -1;
+      const reportProgress = (val) => {
+        if (Math.abs(val - lastReportedP) > 0.004 || val <= 0.001 || val >= 0.999) {
+          lastReportedP = val;
+          if (onProgressRef.current) onProgressRef.current(val);
+        }
+      };
+
       scrollTween = gsap.to(scrollState, {
         p: 1,
         ease: 'none',
@@ -486,12 +511,14 @@ export default function Desk3DScene({
           trigger: storyEl,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: calm ? true : 0.9,
+          scrub: calm ? true : 0.85,
+          invalidateOnRefresh: true,
           onUpdate: () => {
-            if (onProgressRef.current) onProgressRef.current(scrollState.p);
+            reportProgress(scrollState.p);
           },
         },
       });
+      ScrollTrigger.refresh();
 
       // --- 11. RESIZE & ZOOM EXACT VERS L'ÉCRAN TV ---
       let curW = 0;
@@ -527,7 +554,8 @@ export default function Desk3DScene({
 
         resizeIfNeeded();
 
-        const p = scrollState.p;
+        const p = scrollTween?.scrollTrigger ? scrollState.p : updateRawScrollFallback();
+        reportProgress(p);
         const keyframes = [
           [0, [-1.45, 1.95, 7.6], [-0.45, 1.28, -0.35]],
           [0.5, [0.55, 1.78, 4.8], [0.75, 1.52, -0.38]],

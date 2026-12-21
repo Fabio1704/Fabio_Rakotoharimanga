@@ -22,7 +22,6 @@ html {
   font-family: 'Inter', system-ui, sans-serif;
   background-color: #0c0a14;
   color: #f4f2ff;
-  overflow-x: hidden;
   width: 100%;
 }
 
@@ -32,7 +31,7 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background-color: #0c0a14;
   color: #f4f2ff;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;

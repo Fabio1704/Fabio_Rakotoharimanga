@@ -45,7 +45,7 @@ export default function DeskExperience() {
   }, []);
 
   const showDesk3D = webglOk && !isMobile && !calm;
-  const entered = showDesk3D && progress >= 0.94;
+  const entered = showDesk3D && progress >= 0.96;
   const shouldMountScreen = showDesk3D && progress >= 0.2;
   const scenePaused = entered || classicOpen;
 
@@ -130,10 +130,10 @@ export default function DeskExperience() {
   }
 
   // Courbes d'opacité identiques à la référence :
-  // - intro visible entre 0 et 0.30
-  // - flash radial autour de 0.86..0.96 à l'entrée de l'écran TV
-  const introOpacity = Math.max(0, 1 - progress / 0.3);
-  const flashOpacity = Math.max(0, 1 - Math.abs(progress - 0.88) / 0.09);
+  // - intro visible entre 0 et 0.25
+  // - flash radial autour de 0.88..0.96 à l'entrée de l'écran TV
+  const introOpacity = Math.max(0, 1 - progress / 0.25);
+  const flashOpacity = Math.max(0, 1 - Math.abs(progress - 0.9) / 0.07);
 
   return (
     <div className="relative w-full min-h-screen bg-[#0c0a14] text-[#f4f2ff]">
@@ -174,13 +174,14 @@ export default function DeskExperience() {
 
       {/* Zone de défilement GSAP ScrollTrigger -> Zoom dans l'écran TV */}
       <div ref={storyRef} id="story" className="relative h-[440vh]">
-        <div id="stage" className="sticky top-0 h-screen overflow-hidden">
+        <div id="stage" className="fixed inset-0 h-screen w-full overflow-hidden">
           <Suspense fallback={<div className="absolute inset-0 bg-[#0c0a14]" />}>
             <Desk3DScene
               storyRef={storyRef}
               lampOn={lampOn}
               paused={scenePaused}
               onToggleLamp={toggleLamp}
+              onEnterScreen={enterScreen}
               onProgress={handleProgress}
               onWebGLError={handleWebGLError}
             />
