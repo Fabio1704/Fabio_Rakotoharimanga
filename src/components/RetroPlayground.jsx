@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiCode, FiTerminal, FiCheckCircle } from 'react-icons/fi';
+import { FiTerminal, FiCheckCircle } from 'react-icons/fi';
 import { IoGameControllerOutline } from 'react-icons/io5';
+
+const Lab2DGame = lazy(() => import('./Lab2DGame'));
 
 export default function RetroPlayground() {
   const [macText, setMacText] = useState('bonjour.sh');
@@ -51,7 +53,7 @@ export default function RetroPlayground() {
           LABORATOIRE
         </h2>
         <p className="font-code text-[11px] sm:text-xs text-[#94a3b8] mt-1 sm:mt-2">
-          // Expérimentations interactives et concepts d'interfaces
+          // Mini-jeu 2D en Three.js, expérimentations et concepts d&apos;interfaces
         </p>
       </motion.div>
 
@@ -70,7 +72,20 @@ export default function RetroPlayground() {
         <div className="scotch-tape scotch-tape-yellow -bottom-3 -left-3 -rotate-45" />
         <div className="scotch-tape scotch-tape-blue -bottom-3 -right-3 rotate-45" />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center w-full max-w-4xl relative z-10">
+        {/* Mini-jeu 2D Three.js intégré dans le laboratoire */}
+        <div className="w-full relative z-10">
+          <Suspense
+            fallback={
+              <div className="w-full max-w-3xl mx-auto aspect-[16/10] rounded-2xl border-2 border-[#1e293b] bg-[#080d1a] flex items-center justify-center font-code text-xs text-[#38bdf8]">
+                Chargement du mini-jeu Three.js...
+              </div>
+            }
+          >
+            <Lab2DGame />
+          </Suspense>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center w-full max-w-4xl relative z-10 mt-8 sm:mt-12 pt-8 border-t border-dashed border-[#1e293b]/80">
           
           {/* Left mini polaroids & notes */}
           <div className="md:col-span-4 flex flex-col items-center md:items-start gap-4 sm:gap-6">
