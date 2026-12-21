@@ -7,10 +7,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Space Grotesk"', 'sans-serif'],
-        pixel: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        pixel: ['"Silkscreen"', '"JetBrains Mono"', 'monospace'],
+        handwriting: ['"Caveat"', 'cursive'],
         code: ['"JetBrains Mono"', 'monospace'],
-        sans: ['"Space Grotesk"', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
         primary: 'var(--color-primary)',

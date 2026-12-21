@@ -303,7 +303,7 @@ export default function RetroContact() {
                 <motion.a
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  href="https://github.com"
+                  href="https://github.com/Fabio1704"
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 sm:px-3 py-1 rounded bg-[#0b0f19] text-white text-[9px] sm:text-[10px] font-pixel hover:bg-neutral-800 transition-colors"
@@ -313,12 +313,12 @@ export default function RetroContact() {
                 <motion.a
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  href="https://twitter.com"
+                  href="https://fabio-rakotoharimanga.vercel.app"
                   target="_blank"
                   rel="noreferrer"
-                  className="px-2.5 sm:px-3 py-1 rounded bg-[#0b0f19] text-white text-[9px] sm:text-[10px] font-pixel hover:bg-[#1da1f2] transition-colors"
+                  className="px-2.5 sm:px-3 py-1 rounded bg-[#0b0f19] text-white text-[9px] sm:text-[10px] font-pixel hover:bg-[#38bdf8] hover:text-[#0b0f19] transition-colors"
                 >
-                  TWITTER
+                  PORTFOLIO
                 </motion.a>
               </div>
             </div>

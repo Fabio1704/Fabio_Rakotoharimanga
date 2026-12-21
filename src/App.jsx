@@ -1,16 +1,16 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import CityPortfolio from './components/CityPortfolio';
+import DeskExperience from './components/DeskExperience';
+import InnerPortfolioPage from './pages/InnerPortfolioPage';
 
 export default function App() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden font-sans">
-      <Routes>
-        <Route path="/" element={<CityPortfolio />} />
-        <Route path="/about" element={<CityPortfolio />} />
-        <Route path="/projects" element={<CityPortfolio />} />
-        <Route path="*" element={<CityPortfolio />} />
-      </Routes>
-    </div>
+    <Routes>
+      <Route path="/" element={<DeskExperience />} />
+      <Route path="/portfolio-interne" element={<InnerPortfolioPage />} />
+      <Route path="/about" element={<InnerPortfolioPage />} />
+      <Route path="/projects" element={<InnerPortfolioPage />} />
+      <Route path="*" element={<DeskExperience />} />
+    </Routes>
   );
 }
