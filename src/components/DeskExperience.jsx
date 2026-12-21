@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
-import { FiArrowLeft, FiArrowUpRight, FiX, FiMaximize2 } from 'react-icons/fi';
+import { FiArrowLeft, FiX, FiMaximize2, FiChevronsDown, FiSun } from 'react-icons/fi';
 import { INNER_PORTFOLIO_CONFIG } from '../config/innerPortfolio';
 import InnerPortfolioPage from '../pages/InnerPortfolioPage';
 
@@ -131,8 +131,10 @@ export default function DeskExperience() {
 
   // Courbes d'opacité identiques à la référence :
   // - intro visible entre 0 et 0.25
+  // - notification iPhone visible tant qu'on est devant le bureau (0..0.48)
   // - flash radial autour de 0.88..0.96 à l'entrée de l'écran TV
   const introOpacity = Math.max(0, 1 - progress / 0.25);
+  const notifOpacity = Math.max(0, 1 - progress / 0.48);
   const flashOpacity = Math.max(0, 1 - Math.abs(progress - 0.9) / 0.07);
 
   return (
@@ -144,10 +146,48 @@ export default function DeskExperience() {
         style={{ transform: `scaleX(${progress})` }}
       />
 
-      {/* Barre inférieure Bureau de Nuit (masquée une fois entré dans l'écran) */}
+      {/* Notification style iPhone (Dynamic Island / Bannière iOS) en haut au centre */}
+      {!entered && !classicOpen && (
+        <div
+          style={{ opacity: notifOpacity }}
+          className="fixed top-4 inset-x-0 z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-200"
+        >
+          <div className="pointer-events-auto flex items-center gap-3 rounded-[22px] bg-[#141122]/85 backdrop-blur-2xl border border-white/15 px-3.5 py-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.65)] max-w-md">
+            <div className="w-8 h-8 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center shrink-0 text-[#c4b5fd]">
+              <FiChevronsDown className="text-base animate-bounce" />
+            </div>
+
+            <div className="min-w-0 leading-tight">
+              <p className="text-xs font-semibold text-white tracking-[-0.01em]">
+                Scrollez pour entrer dans l&apos;écran
+              </p>
+              <p className="text-[11px] text-[#a49eb8] mt-0.5">
+                Cliquez la lampe du bureau pour l&apos;allumer / l&apos;éteindre
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleLamp}
+              aria-pressed={lampOn}
+              aria-label={lampOn ? 'Éteindre la lampe' : 'Allumer la lampe'}
+              title={lampOn ? 'Lampe allumée — cliquer pour éteindre' : 'Lampe éteinte — cliquer pour allumer'}
+              className={`ml-1 w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+                lampOn
+                  ? 'bg-[#ffb054]/20 border-[#ffb054]/60 text-[#ffb054] shadow-[0_0_14px_rgba(255,176,84,0.45)]'
+                  : 'bg-white/[0.04] border-white/15 text-[#a49eb8]/60 hover:text-white'
+              }`}
+            >
+              <FiSun className="text-sm" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Barre inférieure Bureau de Nuit (sans bouton lampe) */}
       <div
         id="bottom-bar"
-        className={`fixed bottom-0 left-[5%] right-[5%] py-[18px] pb-[calc(18px+env(safe-area-inset-bottom,0px))] flex items-center justify-between z-20 transition-opacity duration-300 ${
+        className={`fixed bottom-0 left-[5%] right-[5%] py-[18px] pb-[calc(18px+env(safe-area-inset-bottom,0px))] flex items-center justify-start z-20 transition-opacity duration-300 ${
           entered || classicOpen ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-none'
         }`}
       >
@@ -159,16 +199,6 @@ export default function DeskExperience() {
         >
           <FiMaximize2 className="text-xs text-[#c4b5fd]" />
           <span>Version classique</span>
-        </button>
-
-        <button
-          id="lampbtn"
-          type="button"
-          aria-pressed={lampOn}
-          onClick={toggleLamp}
-          className="lamp-toggle pointer-events-auto"
-        >
-          {lampOn ? 'Lampe allumée' : 'Lampe éteinte'}
         </button>
       </div>
 
@@ -207,17 +237,9 @@ export default function DeskExperience() {
                 Rakotoharimanga
               </span>
             </h1>
-            <p className="text-[#a49eb8] text-base mb-7">
+            <p className="text-[#a49eb8] text-base">
               Développeur Full-Stack Web &amp; Mobile
             </p>
-            <button
-              type="button"
-              onClick={enterScreen}
-              className="desk-pill-btn inline-flex items-center gap-2 text-xs tracking-wider uppercase font-code"
-            >
-              <span>Entrer dans l&apos;écran</span>
-              <FiArrowUpRight className="text-[#ffb054]" />
-            </button>
           </div>
 
           {/* Flash de transition à l'entrée de l'écran TV */}
