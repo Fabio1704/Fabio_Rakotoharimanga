@@ -2,6 +2,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, Suspe
 import { FiArrowLeft, FiChevronsDown, FiSun } from 'react-icons/fi';
 import { INNER_PORTFOLIO_CONFIG } from '../config/innerPortfolio';
 import InnerPortfolioPage from '../pages/InnerPortfolioPage';
+import { smoothScrollToY } from '../utils/smoothScroll';
 
 const Desk3DScene = lazy(() => import('./Desk3DScene'));
 
@@ -78,12 +79,14 @@ export default function DeskExperience() {
   const enterScreen = useCallback(() => {
     if (!storyRef.current) return;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: maxScroll, behavior: 'smooth' });
+    const remainingRatio = maxScroll > 0 ? Math.max(0, (maxScroll - window.scrollY) / maxScroll) : 1;
+    const duration = Math.round(1300 + remainingRatio * 1300);
+    smoothScrollToY(maxScroll, duration);
   }, []);
 
   const exitScreenToDesk = useCallback(() => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: Math.round(maxScroll * 0.25), behavior: 'smooth' });
+    smoothScrollToY(Math.round(maxScroll * 0.25), 1600);
   }, []);
 
   // Dézoom automatique quand on scrolle vers le haut tout en haut de l'iframe interne (même origine)

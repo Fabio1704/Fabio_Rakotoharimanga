@@ -1,20 +1,13 @@
 let activeScrollAnimation = null;
 
 /**
- * Scroll lent et fluide vers une section donnée (ou le haut de la page),
+ * Scroll lent et fluide vers une position verticale exacte (en pixels),
  * avec annulation automatique si l'utilisateur interagit pendant le défilement.
  */
-export function smoothScrollToElement(elementId, customDuration) {
+export function smoothScrollToY(targetY, customDuration) {
   if (activeScrollAnimation) {
     cancelAnimationFrame(activeScrollAnimation);
     activeScrollAnimation = null;
-  }
-
-  let targetY = 0;
-  if (elementId && elementId !== 'home') {
-    const el = document.getElementById(elementId);
-    if (!el) return;
-    targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24);
   }
 
   const startY = window.scrollY;
@@ -28,18 +21,18 @@ export function smoothScrollToElement(elementId, customDuration) {
   const easeInOutCubic = (t) =>
     t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
+  const cleanupListeners = () => {
+    window.removeEventListener('wheel', cancelOnUserInput);
+    window.removeEventListener('touchstart', cancelOnUserInput);
+    window.removeEventListener('keydown', cancelOnUserInput);
+  };
+
   const cancelOnUserInput = () => {
     if (activeScrollAnimation) {
       cancelAnimationFrame(activeScrollAnimation);
       activeScrollAnimation = null;
     }
     cleanupListeners();
-  };
-
-  const cleanupListeners = () => {
-    window.removeEventListener('wheel', cancelOnUserInput);
-    window.removeEventListener('touchstart', cancelOnUserInput);
-    window.removeEventListener('keydown', cancelOnUserInput);
   };
 
   window.addEventListener('wheel', cancelOnUserInput, { passive: true });
@@ -63,4 +56,18 @@ export function smoothScrollToElement(elementId, customDuration) {
   }
 
   activeScrollAnimation = requestAnimationFrame(step);
+}
+
+/**
+ * Scroll lent et fluide vers une section donnée (ou le haut de la page),
+ * avec annulation automatique si l'utilisateur interagit pendant le défilement.
+ */
+export function smoothScrollToElement(elementId, customDuration) {
+  let targetY = 0;
+  if (elementId && elementId !== 'home') {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24);
+  }
+  smoothScrollToY(targetY, customDuration);
 }
