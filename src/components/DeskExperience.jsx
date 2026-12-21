@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
-import { FiArrowLeft, FiX, FiMaximize2, FiChevronsDown, FiSun } from 'react-icons/fi';
+import { FiArrowLeft, FiChevronsDown, FiSun } from 'react-icons/fi';
 import { INNER_PORTFOLIO_CONFIG } from '../config/innerPortfolio';
 import InnerPortfolioPage from '../pages/InnerPortfolioPage';
 
@@ -20,7 +20,6 @@ export default function DeskExperience() {
 
   const [progress, setProgress] = useState(0);
   const [lampOn, setLampOn] = useState(true);
-  const [classicOpen, setClassicOpen] = useState(false);
   const [webglOk, setWebglOk] = useState(() => detectWebGLSupport());
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 760 : false
@@ -47,7 +46,6 @@ export default function DeskExperience() {
   const showDesk3D = webglOk && !isMobile && !calm;
   const entered = showDesk3D && progress >= 0.96;
   const shouldMountScreen = showDesk3D && progress >= 0.2;
-  const scenePaused = entered || classicOpen;
 
   const toggleLamp = useCallback(() => {
     setLampOn((prev) => !prev);
@@ -112,27 +110,22 @@ export default function DeskExperience() {
     };
   }, [entered, exitScreenToDesk]);
 
-  // Escape closes fullscreen/classic view or zooms back out to desk
+  // Escape zooms back out from screen to desk
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        if (classicOpen) setClassicOpen(false);
-        else if (entered) exitScreenToDesk();
+      if (e.key === 'Escape' && entered) {
+        exitScreenToDesk();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [classicOpen, entered, exitScreenToDesk]);
+  }, [entered, exitScreenToDesk]);
 
   // Repli direct et propre sur mobile (< 760px), prefers-reduced-motion ou sans WebGL
   if (!showDesk3D) {
     return <InnerPortfolioPage />;
   }
 
-  // Courbes d'opacité identiques à la référence :
-  // - intro visible entre 0 et 0.25
-  // - notification iPhone visible tant qu'on est devant le bureau (0..0.48)
-  // - flash radial autour de 0.88..0.96 à l'entrée de l'écran TV
   const introOpacity = Math.max(0, 1 - progress / 0.25);
   const notifOpacity = Math.max(0, 1 - progress / 0.48);
   const flashOpacity = Math.max(0, 1 - Math.abs(progress - 0.9) / 0.07);
@@ -147,7 +140,7 @@ export default function DeskExperience() {
       />
 
       {/* Notification style iPhone (Dynamic Island / Bannière iOS) en haut au centre */}
-      {!entered && !classicOpen && (
+      {!entered && (
         <div
           style={{ opacity: notifOpacity }}
           className="fixed top-4 inset-x-0 z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-200"
@@ -184,32 +177,14 @@ export default function DeskExperience() {
         </div>
       )}
 
-      {/* Barre inférieure Bureau de Nuit (sans bouton lampe) */}
-      <div
-        id="bottom-bar"
-        className={`fixed bottom-0 left-[5%] right-[5%] py-[18px] pb-[calc(18px+env(safe-area-inset-bottom,0px))] flex items-center justify-start z-20 transition-opacity duration-300 ${
-          entered || classicOpen ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-none'
-        }`}
-      >
-        <button
-          id="classicbtn"
-          type="button"
-          onClick={() => setClassicOpen(true)}
-          className="desk-pill-btn pointer-events-auto inline-flex items-center gap-2"
-        >
-          <FiMaximize2 className="text-xs text-[#c4b5fd]" />
-          <span>Version classique</span>
-        </button>
-      </div>
-
-      {/* Zone de défilement GSAP ScrollTrigger -> Zoom dans l'écran TV */}
+      {/* Zone de défilement GSAP ScrollTrigger -> Zoom dans l'écran incurvé */}
       <div ref={storyRef} id="story" className="relative h-[440vh]">
         <div id="stage" className="fixed inset-0 h-screen w-full overflow-hidden">
           <Suspense fallback={<div className="absolute inset-0 bg-[#0c0a14]" />}>
             <Desk3DScene
               storyRef={storyRef}
               lampOn={lampOn}
-              paused={scenePaused}
+              paused={entered}
               onToggleLamp={toggleLamp}
               onEnterScreen={enterScreen}
               onProgress={handleProgress}
@@ -242,7 +217,7 @@ export default function DeskExperience() {
             </p>
           </div>
 
-          {/* Flash de transition à l'entrée de l'écran TV */}
+          {/* Flash de transition à l'entrée de l'écran */}
           <div
             id="flash"
             style={{
@@ -252,7 +227,7 @@ export default function DeskExperience() {
             className="absolute inset-0 pointer-events-none z-[25]"
           />
 
-          {/* Conteneur interactif isolé de l'autre portfolio à l'intérieur de l'écran TV */}
+          {/* Conteneur interactif isolé de l'autre portfolio à l'intérieur de l'écran */}
           <div
             aria-hidden={!entered}
             className={`absolute inset-0 z-20 bg-[#0b0f19] transition-opacity duration-500 ${
@@ -284,21 +259,6 @@ export default function DeskExperience() {
           </div>
         </div>
       </div>
-
-      {/* Mode Version Classique plein écran (bouton en bas à gauche) */}
-      {classicOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0b0f19] overflow-y-auto">
-          <button
-            type="button"
-            onClick={() => setClassicOpen(false)}
-            className="fixed top-4 right-4 z-[60] desk-pill-btn inline-flex items-center gap-1.5"
-          >
-            <FiX />
-            <span>Fermer la version classique</span>
-          </button>
-          <InnerPortfolioPage />
-        </div>
-      )}
     </div>
   );
 }

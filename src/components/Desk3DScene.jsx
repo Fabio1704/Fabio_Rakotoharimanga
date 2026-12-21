@@ -109,15 +109,16 @@ export default function Desk3DScene({
         return mesh;
       };
 
-      // --- 1. MUR DU FOND AVEC HALO VIOLET / INDIGO + PANNEAUX ACOUSTIQUES ---
+      // --- 1. MUR DU FOND AVEC HALO AMBILIGHT VIOLET / MAGENTA + PANNEAUX ACOUSTIQUES ---
       const wallTex = createCanvasTexture(
         1024,
         512,
         (ctx, w, h) => {
-          ctx.fillStyle = '#0f0c1d';
+          ctx.fillStyle = '#090714';
           ctx.fillRect(0, 0, w, h);
-          drawRadialGlow(ctx, w, h, w * 0.58, h * 0.45, w * 0.45, 'rgba(116, 86, 210, 0.48)');
-          drawRadialGlow(ctx, w, h, w * 0.25, h * 0.55, w * 0.35, 'rgba(55, 42, 110, 0.35)');
+          drawRadialGlow(ctx, w, h, w * 0.56, h * 0.48, w * 0.42, 'rgba(168, 85, 247, 0.58)');
+          drawRadialGlow(ctx, w, h, w * 0.56, h * 0.48, w * 0.28, 'rgba(217, 70, 239, 0.42)');
+          drawRadialGlow(ctx, w, h, w * 0.24, h * 0.55, w * 0.34, 'rgba(67, 56, 202, 0.36)');
         },
         disposables
       );
@@ -241,98 +242,206 @@ export default function Desk3DScene({
       sideScr.position.set(-0.82, 1.48, -0.378);
       scene.add(sideScr);
 
-      // --- 5. TÉLÉVISION RÉTRO PRINCIPALE ---
+      // --- 5. MONITEUR INCURVÉ 3D ULTRAWIDE (STYLE RÉFÉRENCE AMBILIGHT) ---
       const tvGroup = new THREE.Group();
-      tvGroup.position.set(1.12, 1.65, -0.45);
+      tvGroup.position.set(1.12, 1.72, -0.48);
       scene.add(tvGroup);
 
-      addBox(2.95, 1.78, 0.42, std(0x20222d, 0.35, 0.65), 0, 0, -0.16, tvGroup);
-      addBox(2.99, 1.82, 0.08, std(0x8e93a4, 0.3, 0.75), 0, 0, 0.03, tvGroup);
-      addBox(2.78, 1.62, 0.09, std(0x101118, 0.4, 0.4), -0.06, 0, 0.04, tvGroup);
-      addBox(0.85, 0.14, 0.32, darkMetal, 0, -0.92, -0.05, tvGroup);
+      // Courbure parabolique concave pour le châssis, le cadre, la barre LED et la dalle
+      const curveGeometry = (geo, halfW, curveDepth = 0.22) => {
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const normX = Math.min(1, Math.abs(x) / halfW);
+          pos.setZ(i, pos.getZ(i) + curveDepth * normX * normX);
+        }
+        pos.needsUpdate = true;
+        geo.computeVertexNormals();
+        return track(geo);
+      };
 
-      const speakerSlotMat = std(0x0c0d12, 0.8);
-      for (let s = 0; s < 14; s++) {
-        addBox(0.14, 0.022, 0.02, speakerSlotMat, 1.38, 0.56 - s * 0.082, 0.072, tvGroup);
-      }
-      addBox(0.025, 0.025, 0.02, track(new THREE.MeshBasicMaterial({ color: 0x4ade80 })), 1.38, -0.72, 0.072, tvGroup);
+      const addCurvedPart = (w, h, d, mat, x, y, z, halfW = 1.44, curveDepth = 0.22) => {
+        const geo = curveGeometry(new THREE.BoxGeometry(w, h, d, 48, 4, 1), halfW, curveDepth);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+        tvGroup.add(mesh);
+        return mesh;
+      };
 
-      // Barre lumineuse sur la TV
-      addBox(1.55, 0.055, 0.11, std(0x181a22, 0.3, 0.8), -0.05, 0.94, 0.08, tvGroup);
-      addBox(1.48, 0.015, 0.06, track(new THREE.MeshBasicMaterial({ color: 0xe6eaff })), -0.05, 0.91, 0.1, tvGroup);
+      const screenBezelMat = std(0x13141c, 0.3, 0.8);
+      const rearShellMat = std(0x0c0d14, 0.42, 0.55);
+      const brushedStandMat = std(0x64748b, 0.24, 0.88);
+      const darkStandMat = std(0x272936, 0.32, 0.78);
 
-      // Aperçu sur l'écran TV avant le zoom (indique l'entrée dans l'autre portfolio)
+      // Coque arrière incurvée + cadre fin noir métallisé
+      addCurvedPart(2.88, 1.59, 0.065, rearShellMat, 0, 0.015, -0.045, 1.44, 0.22);
+      addCurvedPart(2.92, 1.62, 0.025, screenBezelMat, 0, 0.015, -0.004, 1.46, 0.22);
+
+      // Menton inférieur incurvé + liseré LED rose/magenta lumineux (signature visuelle)
+      addCurvedPart(2.90, 0.088, 0.048, std(0x161722, 0.28, 0.75), 0, -0.76, 0.005, 1.45, 0.22);
+      addCurvedPart(
+        2.86,
+        0.016,
+        0.018,
+        track(new THREE.MeshBasicMaterial({ color: 0xf5c2ff })),
+        0,
+        -0.756,
+        0.028,
+        1.43,
+        0.22
+      );
+
+      // Halos rétro-éclairés Ambilight derrière l'écran (bords supérieur & latéraux)
+      addCurvedPart(
+        2.82,
+        1.54,
+        0.012,
+        track(new THREE.MeshBasicMaterial({ color: 0xc026d3 })),
+        0,
+        0.015,
+        -0.082,
+        1.41,
+        0.21
+      );
+
+      // Colonne centrale arrière & pied en V en métal brossé posé sur l'étagère (y = -1.025 local -> y = 0.695 monde)
+      addBox(0.24, 0.96, 0.11, darkStandMat, 0, -0.51, -0.17, tvGroup);
+      addBox(0.14, 0.92, 0.04, brushedStandMat, 0, -0.51, -0.108, tvGroup);
+      // Jonction centrale de la base en V
+      addBox(0.32, 0.055, 0.24, brushedStandMat, 0, -0.998, -0.13, tvGroup);
+      // Bras gauche et droit du pied en V inclinés vers l'avant
+      [-1, 1].forEach((dir) => {
+        const leg = new THREE.Mesh(track(new THREE.BoxGeometry(0.11, 0.036, 0.72)), brushedStandMat);
+        leg.position.set(dir * 0.34, -1.007, 0.10);
+        leg.rotation.y = dir * -0.82;
+        tvGroup.add(leg);
+
+        const tipCap = new THREE.Mesh(track(new THREE.BoxGeometry(0.115, 0.022, 0.09)), darkStandMat);
+        tipCap.position.set(dir * 0.61, -1.014, 0.34);
+        tipCap.rotation.y = dir * -0.82;
+        tvGroup.add(tipCap);
+      });
+
+      // Aperçu wallpaper sur l'écran incurvé avant le zoom (évoque le visuel de référence + identité Fabio)
       const tvPreviewTex = createCanvasTexture(
-        1280,
-        736,
+        1440,
+        768,
         (ctx, w, h) => {
-          const bg = ctx.createLinearGradient(0, 0, w, h);
-          bg.addColorStop(0, '#0b0f19');
-          bg.addColorStop(0.55, '#111726');
-          bg.addColorStop(1, '#1a2442');
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0, '#0a071a');
+          bg.addColorStop(0.45, '#191136');
+          bg.addColorStop(0.82, '#1f163b');
+          bg.addColorStop(1, '#090612');
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, w, h);
 
-          drawRadialGlow(ctx, w, h, w * 0.72, h * 0.48, 360, 'rgba(56, 189, 248, 0.25)');
-          drawRadialGlow(ctx, w, h, w * 0.25, h * 0.55, 320, 'rgba(139, 92, 246, 0.2)');
+          // Halo central magenta/violet derrière les sommets
+          drawRadialGlow(ctx, w, h, w * 0.5, h * 0.38, 460, 'rgba(217, 70, 239, 0.48)');
+          drawRadialGlow(ctx, w, h, w * 0.5, h * 0.36, 280, 'rgba(255, 255, 255, 0.35)');
+          drawRadialGlow(ctx, w, h, w * 0.2, h * 0.72, 340, 'rgba(56, 189, 248, 0.28)');
+          drawRadialGlow(ctx, w, h, w * 0.82, h * 0.7, 340, 'rgba(232, 121, 249, 0.32)');
 
-          ctx.fillStyle = 'rgba(248, 250, 252, 0.75)';
-          ctx.font = '600 20px "JetBrains Mono", monospace';
-          ctx.textAlign = 'left';
-          ctx.fillText('FABIO.DEV // PORTFOLIO', 74, 82);
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#38bdf8';
-          ctx.fillText('● MODE CODING ACTIF', w - 74, 82);
-
-          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(74, 108);
-          ctx.lineTo(w - 74, 108);
-          ctx.stroke();
-
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '600 20px "JetBrains Mono", monospace';
-          ctx.fillText('> DÉFILEZ POUR ENTRER DANS L’ÉCRAN', 74, 228);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '800 94px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('Fabio R.', 72, 336);
-
-          ctx.fillStyle = '#cbd5e1';
-          ctx.font = '500 26px "Inter", sans-serif';
-          ctx.fillText('Développeur Full-Stack Web & Mobile', 74, 396);
-
-          ctx.fillStyle = '#38bdf8';
-          ctx.font = '600 20px "JetBrains Mono", monospace';
-          ctx.fillText('CAP · Budget Madagascar   •   Sales Tracker Pro   •   Famatsiana.mg', 74, 468);
-
+          // Triangle lumineux central (clin d'œil exact au wallpaper du moniteur incurvé)
           ctx.save();
-          ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = 32;
-          ctx.strokeStyle = '#bae6fd';
-          ctx.lineWidth = 8;
+          ctx.shadowColor = '#f5d0fe';
+          ctx.shadowBlur = 45;
+          const triGrad = ctx.createLinearGradient(w * 0.5, h * 0.14, w * 0.5, h * 0.62);
+          triGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+          triGrad.addColorStop(0.65, 'rgba(245, 208, 254, 0.82)');
+          triGrad.addColorStop(1, 'rgba(168, 85, 247, 0.08)');
+          ctx.fillStyle = triGrad;
           ctx.beginPath();
-          ctx.arc(w * 0.78, h * 0.5, 145, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.moveTo(w * 0.5, h * 0.14);
+          ctx.lineTo(w * 0.64, h * 0.62);
+          ctx.lineTo(w * 0.36, h * 0.62);
+          ctx.closePath();
+          ctx.fill();
           ctx.restore();
 
-          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          // Chaînes de montagnes au crépuscule à gauche et à droite
+          const drawPeak = (points, fill) => {
+            ctx.fillStyle = fill;
+            ctx.beginPath();
+            ctx.moveTo(points[0][0], points[0][1]);
+            for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+            ctx.closePath();
+            ctx.fill();
+          };
+          drawPeak(
+            [
+              [0, h * 0.82],
+              [0, h * 0.2],
+              [w * 0.17, h * 0.38],
+              [w * 0.38, h * 0.64],
+              [w * 0.52, h * 0.78],
+            ],
+            '#0d0a1a'
+          );
+          drawPeak(
+            [
+              [w, h * 0.82],
+              [w, h * 0.18],
+              [w * 0.84, h * 0.36],
+              [w * 0.69, h * 0.34],
+              [w * 0.48, h * 0.78],
+            ],
+            '#100b20'
+          );
+
+          // Brume néon au sol
+          drawRadialGlow(ctx, w, h, w * 0.5, h * 0.78, 520, 'rgba(168, 85, 247, 0.35)');
+          drawRadialGlow(ctx, w, h, w * 0.32, h * 0.8, 260, 'rgba(56, 189, 248, 0.3)');
+
+          // En-tête minimal & identité Fabio intégrée proprement
+          ctx.fillStyle = 'rgba(248, 250, 252, 0.82)';
+          ctx.font = '600 20px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('FABIO.DEV // PORTFOLIO 3D', 68, 72);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#f0abfc';
+          ctx.fillText('● MODE IMMERSIF', w - 68, 72);
+
+          // Titre principal centré dans la lumière
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = 'rgba(15, 10, 30, 0.85)';
+          ctx.shadowBlur = 24;
+          ctx.font = '800 84px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Fabio Rakotoharimanga', w * 0.5, h * 0.53);
+          ctx.shadowBlur = 0;
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '500 26px "Inter", sans-serif';
+          ctx.fillText('Développeur Full-Stack Web & Mobile', w * 0.5, h * 0.61);
+
+          ctx.fillStyle = '#c4b5fd';
+          ctx.font = '600 19px "JetBrains Mono", monospace';
+          ctx.fillText('CAP · Budget Madagascar   •   Sales Tracker Pro   •   Famatsiana.mg', w * 0.5, h * 0.69);
+
+          // Invitation de scroll en bas de l'écran
+          ctx.fillStyle = 'rgba(15, 10, 30, 0.68)';
+          ctx.strokeStyle = 'rgba(240, 171, 252, 0.5)';
+          ctx.lineWidth = 2;
+          const pillW = 540;
+          const pillH = 50;
+          const px = w * 0.5 - pillW * 0.5;
+          const py = h - 98;
           ctx.beginPath();
-          ctx.moveTo(74, h - 108);
-          ctx.lineTo(w - 74, h - 108);
+          ctx.roundRect(px, py, pillW, pillH, 25);
+          ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = '#ffb054';
-          ctx.font = '700 22px "JetBrains Mono", monospace';
-          ctx.fillText('SCROLL ↓ POUR ZOOMER DANS LE PORTFOLIO', 74, h - 62);
+          ctx.fillStyle = '#f5d0fe';
+          ctx.font = '700 20px "JetBrains Mono", monospace';
+          ctx.fillText('SCROLL ↓ POUR ENTRER DANS LE PORTFOLIO', w * 0.5, py + 32);
         },
         disposables
       );
-      const scrMesh = new THREE.Mesh(track(new THREE.PlaneGeometry(2.58, 1.48)), bas(tvPreviewTex));
-      scrMesh.position.set(1.06, 1.65, -0.362);
-      scene.add(scrMesh);
+
+      const scrGeo = curveGeometry(new THREE.PlaneGeometry(2.82, 1.50, 48, 12), 1.43, 0.22);
+      const scrMesh = new THREE.Mesh(scrGeo, bas(tvPreviewTex));
+      scrMesh.position.set(0, 0.02, 0.025);
+      tvGroup.add(scrMesh);
 
       // --- 6. ENCEINTE STUDIO COMPACTE ---
       addBox(0.38, 0.56, 0.36, std(0x1b1d26, 0.4, 0.4), 2.82, 0.98, -0.42);
@@ -399,17 +508,17 @@ export default function Desk3DScene({
       lampLight.shadow.bias = -0.002;
       scene.add(lampLight);
 
-      scene.add(new THREE.AmbientLight(0x3a3560, 0.75));
-      const rimPurple = new THREE.PointLight(0x7c5cff, 1.5, 14);
-      rimPurple.position.set(1.2, 2.8, -0.6);
+      scene.add(new THREE.AmbientLight(0x3a2b60, 0.8));
+      const rimPurple = new THREE.PointLight(0xd946ef, 2.0, 14);
+      rimPurple.position.set(1.12, 2.35, -0.78);
       scene.add(rimPurple);
 
-      const screenGlow = new THREE.PointLight(0x637bff, 1.1, 7);
-      screenGlow.position.set(1.06, 1.65, 0.4);
+      const screenGlow = new THREE.PointLight(0xa855f7, 1.45, 8);
+      screenGlow.position.set(1.12, 1.72, 0.45);
       scene.add(screenGlow);
 
-      const underShelfGlow = new THREE.PointLight(0x9b7cff, 0.9, 4);
-      underShelfGlow.position.set(0.8, 0.55, -0.1);
+      const underShelfGlow = new THREE.PointLight(0xc026d3, 1.15, 4.5);
+      underShelfGlow.position.set(1.12, 0.78, -0.15);
       scene.add(underShelfGlow);
 
       const glowTex = createCanvasTexture(
@@ -436,7 +545,8 @@ export default function Desk3DScene({
         return sp;
       };
       const lampGlow = addGlowSprite(-1.55, 1.06, -0.35, 1.7, 1.7, 0xff9d3b, 0.85);
-      addGlowSprite(1.06, 2.55, -0.32, 2.6, 0.7, 0xdbe4ff, 0.35);
+      addGlowSprite(1.12, 1.82, -0.72, 5.4, 3.3, 0xc026d3, 0.62);
+      addGlowSprite(1.12, 1.72, -0.68, 4.1, 2.4, 0x8b5cf6, 0.55);
 
       scene.traverse((o) => {
         if (o.isMesh && o.material.isMeshStandardMaterial) {
@@ -535,7 +645,7 @@ export default function Desk3DScene({
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         const t = Math.tan((camera.fov * Math.PI) / 360);
-        endZ = -0.362 + Math.max(0.74 / t, 1.29 / (t * camera.aspect)) * 0.92;
+        endZ = -0.455 + Math.max(0.75 / t, 1.41 / (t * camera.aspect)) * 0.86;
       };
 
       // --- 12. RENDER LOOP (SE MET EN PAUSE À 0% CPU QUAND DANS LE PORTFOLIO) ---
@@ -558,8 +668,8 @@ export default function Desk3DScene({
         reportProgress(p);
         const keyframes = [
           [0, [-1.45, 1.95, 7.6], [-0.45, 1.28, -0.35]],
-          [0.5, [0.55, 1.78, 4.8], [0.75, 1.52, -0.38]],
-          [1, [1.06, 1.65, endZ], [1.06, 1.65, -0.45]],
+          [0.5, [0.58, 1.82, 4.7], [0.82, 1.58, -0.42]],
+          [1, [1.12, 1.74, endZ], [1.12, 1.74, -0.48]],
         ];
 
         const seg = p < 0.5 ? 0 : 1;
