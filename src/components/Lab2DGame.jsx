@@ -559,7 +559,7 @@ export default function Lab2DGame() {
   if (!webglOk) {
     return (
       <div className="w-full max-w-3xl mx-auto rounded-2xl border-2 border-[#1e293b] bg-[#080d1a] p-6 text-center font-code text-xs text-[#94a3b8]">
-        WebGL n&apos;est pas disponible sur cet appareil pour afficher le mini-jeu Three.js.
+        WebGL n&apos;est pas disponible sur cet appareil pour afficher le mini-jeu.
       </div>
     );
   }
@@ -573,7 +573,6 @@ export default function Lab2DGame() {
           <div className="flex items-center gap-2 text-[#38bdf8] font-bold">
             <IoGameControllerOutline className="text-base" />
             <span className="font-pixel tracking-wide text-white text-[11px] sm:text-xs">CYBER BREAKER 2D</span>
-            <span className="hidden sm:inline text-[#64748b]">· Three.js</span>
           </div>
 
           <div className="flex items-center gap-3 sm:gap-4 text-[#cbd5e1]">
