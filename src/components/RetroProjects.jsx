@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiExternalLink, FiEye, FiX } from 'react-icons/fi';
 
-const salesTrackerImg = '/assets/sales-tracker-screenshot.PNG';
+const capBudgetImg = '/assets/cap-budget-screenshot.jpg';
+const salesTrackerImg = '/assets/sales-tracker-v2-screenshot.jpg';
 
 export default function RetroProjects() {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
@@ -20,7 +21,7 @@ export default function RetroProjects() {
       subtitle: "Application web de gestion budgétaire et d'épargne en français (montants en ariary) adaptée au contexte malgache.",
       tags: ['REACT 19', 'TYPESCRIPT', 'HONO', 'CLOUDFLARE D1'],
       link: 'https://cap-budget-madagascar-zn275j.freebuff.site/',
-      image: null,
+      image: capBudgetImg,
       caseStudy: {
         title: 'CAP · BUDGET MADAGASCAR',
         date: '2026',

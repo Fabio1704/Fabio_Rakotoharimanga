@@ -95,7 +95,7 @@ export const CITY_DISTRICTS = [
       {
         name: 'Sales Tracker',
         badge: '2025 · En ligne',
-        url: 'https://sales-tracker-pro-v3.vercel.app/',
+        url: 'https://sales-tracker-pro-v2.vercel.app/',
         description:
           'Application web de gestion et de suivi des ventes : Django REST Framework, tableau de bord commercial, authentification sécurisée JWT, gestion des utilisateurs et des rôles.',
       },

@@ -61,7 +61,7 @@
     "title": "Sales Tracker Pro",
     "description": "Application de suivi des ventes professionnelle déployée sur Vercel.",
     "tags": ["Web", "React", "Django"],
-    "link": "https://sales-tracker-pro-v3.vercel.app/",
-    "image": "/assets/sales-tracker-screenshot.PNG"
+    "link": "https://sales-tracker-pro-v2.vercel.app/",
+    "image": "/assets/sales-tracker-v2-screenshot.jpg"
   }
 ]

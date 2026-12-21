@@ -102,7 +102,7 @@ export const CHAPTERS = [
         summary:
           'Application web de gestion des ventes, tableau de bord analytique temps réel, rôles et authentification JWT.',
         stack: 'React · Django REST Framework · JWT · Analytics',
-        url: 'https://sales-tracker-pro-v3.vercel.app/',
+        url: 'https://sales-tracker-pro-v2.vercel.app/',
       },
     ],
   },
